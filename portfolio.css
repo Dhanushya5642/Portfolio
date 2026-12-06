@@ -629,6 +629,10 @@ button {
   text-align: center;
 }
 
+.project-carousel-image-status[hidden] {
+  display: none;
+}
+
 .project-carousel-control {
   position: absolute;
   z-index: 1;

@@ -777,6 +777,7 @@
     pagination.setAttribute("aria-label", "Choose a project image");
 
     let currentIndex = 0;
+    let imageRequestId = 0;
     const multipleImages = images.length > 1;
     const dots = [];
 
@@ -792,10 +793,13 @@
 
     const showImage = (index) => {
       currentIndex = (index + images.length) % images.length;
+      const requestId = ++imageRequestId;
       const selectedImage = images[currentIndex];
+      imageStatus.hidden = true;
+      image.hidden = true;
+      image.classList.remove("is-visible");
 
       if (!selectedImage || typeof selectedImage.src !== "string" || selectedImage.src.startsWith("/")) {
-        image.hidden = true;
         imageStatus.hidden = false;
         imageStatus.textContent = "Add a relative image path for this project.";
         console.error(`Invalid image path in the "${element.dataset.projectCarousel}" carousel.`);
@@ -807,7 +811,6 @@
       try {
         source = new URL(selectedImage.src, document.baseURI);
       } catch (error) {
-        image.hidden = true;
         imageStatus.hidden = false;
         console.error(`Invalid image URL in the "${element.dataset.projectCarousel}" carousel.`, error);
         updatePagination();
@@ -815,7 +818,6 @@
       }
 
       if (source.origin !== window.location.origin) {
-        image.hidden = true;
         imageStatus.hidden = false;
         imageStatus.textContent = "Use a local image file for this project.";
         console.error(`Project images must use local paths: "${selectedImage.src}".`);
@@ -823,13 +825,22 @@
         return;
       }
 
-      image.classList.remove("is-visible");
       image.hidden = false;
       image.alt = selectedImage.alt || `${title}, image ${currentIndex + 1}`;
       image.style.objectPosition = selectedImage.position || "center";
-      imageStatus.hidden = true;
-      image.onload = () => image.classList.add("is-visible");
+      image.onload = () => {
+        if (requestId !== imageRequestId
+          || image.src !== source.href
+          || !image.complete
+          || image.naturalWidth === 0) return;
+        imageStatus.hidden = true;
+        image.classList.add("is-visible");
+      };
       image.onerror = () => {
+        if (requestId !== imageRequestId
+          || image.src !== source.href
+          || !image.complete
+          || image.naturalWidth !== 0) return;
         image.hidden = true;
         imageStatus.hidden = false;
         console.error(`Unable to load project image "${selectedImage.src}".`);
@@ -837,7 +848,12 @@
       image.src = source.href;
 
       if (image.complete && image.naturalWidth > 0) {
-        requestAnimationFrame(() => image.classList.add("is-visible"));
+        requestAnimationFrame(() => {
+          if (requestId !== imageRequestId || image.src !== source.href || image.naturalWidth === 0) return;
+          imageStatus.hidden = true;
+          image.hidden = false;
+          image.classList.add("is-visible");
+        });
       }
       updatePagination();
     };
