@@ -486,10 +486,17 @@ button {
 
 .project-list {
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  min-width: 0;
 }
 
 .case-study {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 15px;
@@ -504,10 +511,11 @@ button {
 
 .case-head {
   display: grid;
+  min-height: 166px;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 24px;
-  padding: 27px 30px 20px;
+  gap: 16px;
+  padding: 23px 24px 16px;
 }
 
 .case-kicker {
@@ -542,21 +550,27 @@ button {
 
 .case-head h3 {
   margin: 0;
-  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
   font-weight: 720;
   letter-spacing: -0.045em;
   line-height: 1.2;
 }
 
 .case-head .summary {
+  display: -webkit-box;
+  overflow: hidden;
   max-width: 750px;
-  margin: 11px 0 0;
+  margin: 9px 0 0;
   color: var(--muted);
+  font-size: 0.9rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .project-carousel {
   overflow: hidden;
-  margin: 0 30px 18px;
+  width: calc(100% - 48px);
+  margin: 0 24px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #edf0e9;
@@ -742,7 +756,8 @@ button {
 }
 
 .project-details-action {
-  margin: 16px 30px 20px;
+  align-self: flex-start;
+  margin: auto 24px 20px;
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -756,6 +771,11 @@ button {
 .project-details-action:hover {
   border-color: #b8c5a5;
   background: #edf1e9;
+}
+
+.case-study:hover {
+  border-color: #b8c5a5;
+  box-shadow: 0 22px 54px rgba(24, 39, 30, 0.12);
 }
 
 .project-modal[open] {
@@ -882,6 +902,35 @@ button {
   background: #f7f8f5;
   color: var(--muted);
   text-align: center;
+}
+
+.project-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.project-evidence-item {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7f8f5;
+}
+
+.project-evidence-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #edf0e9;
+}
+
+.project-evidence-item figcaption {
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .case-content {
@@ -1428,11 +1477,22 @@ button {
 
   .case-head {
     grid-template-columns: 1fr;
+    min-height: unset;
     gap: 10px;
   }
 
   .project-details-action {
-    margin: 16px 21px 18px;
+    margin: auto 21px 18px;
+  }
+
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .project-carousel {
+    width: calc(100% - 42px);
+    margin: 0 21px 14px;
   }
 
   .project-modal {

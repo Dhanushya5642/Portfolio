@@ -21,6 +21,24 @@
         architecture: "Mobile context → directed NIR scan → edge interpretation → local record.",
         outcomes: [],
         limitations: ["Hardware integration is not demonstrated.", "Detection accuracy and operational effectiveness are not measured.", "Team responsibilities are not documented."],
+        narrativeSections: [
+          {
+            heading: "Architecture and constraints",
+            paragraphs: [
+              "The proposed design names a Hamamatsu C14486GA sensor (approximately 950–1700 nm), a Jetson Orin Nano, confidence-aware results, secure local storage, and later synchronization with an RPF dashboard. Hardware integration, data handling, and system behavior are not demonstrated in this repository.",
+              "The conceptual workflow combines RGB, depth, thermal, and LiDAR context with an operator-directed NIR measurement; uncertain interpretation is treated as inconclusive. This is a brief-derived proposal, not a verified implementation."
+            ]
+          },
+          {
+            heading: "Role, results, and next steps",
+            paragraphs: [
+              "My specific contribution and team responsibilities are not documented yet. No prototype validation, detection accuracy, operational deployment, or real-world security effectiveness is claimed.",
+              "Add the actual system diagram, prototype evidence, role breakdown, test protocol, and limitations when those materials are available."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
         evidence: [],
         links: {}
       }
@@ -46,6 +64,23 @@
         architecture: "Image/video input → object detection → monocular depth estimation → qualitative output.",
         outcomes: [],
         limitations: ["No test dataset or validation protocol is documented.", "No latency or accuracy measurements are available.", "No edge-device deployment is verified."],
+        narrativeSections: [
+          {
+            heading: "Engineering decisions and evaluation",
+            paragraphs: [
+              "A monocular setup targets a lower sensor-cost path, but depth estimates can be scale-ambiguous and vary with scene conditions. The repository includes an output video and sample input clips, but no test dataset, latency or accuracy measurements, or documented validation protocol; no performance claim is made.",
+              "The public scripts include DPT MiDaS variants and select CUDA when available or fall back to CPU. No specific edge board is documented, so this is not presented as a verified embedded-device deployment."
+            ]
+          },
+          {
+            heading: "Role and next steps",
+            paragraphs: [
+              "The repository is associated with your public profile, but its files do not describe individual contributions or team responsibilities. Add your exact modules, hardware used, alert logic, and evaluation method to make the implementation auditable."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
         evidence: [],
         links: {
           github: "https://github.com/Dhanushya5642/MonocularDepth",
@@ -58,49 +93,118 @@
       id: "autonomous-rover",
       title: "Autonomous Rover Using Depth AI",
       category: "Robotics & autonomy",
-      shortDescription: "A simulation-described rover exploring GPS-free navigation, obstacle avoidance, sand excavation, and berm placement.",
-      status: "Simulation described; evidence pending",
+      shortDescription: "A construction rover project spanning simulated GPS-free navigation and a team-built autonomous rover for Caterpillar Autonomy Challenge 2026.",
+      status: "Team post describes a working rover; finalist status is profile-reported",
       overviewImages: [],
       details: {
-        abstract: "A simulation-described off-world mission focused on GPS-free operation, localization, path planning, obstacle avoidance, excavation, and transport.",
-        role: "Individual contribution not yet supplied",
-        teamSize: null,
-        problem: "Navigate and complete tasks in a simulated environment without relying on GPS.",
-        methodology: "Onboard localization, path planning, obstacle avoidance, and excavation/transport tasks are described at system level.",
+        abstract: "A construction-rover project covering simulated GPS-free navigation, localization, path planning, obstacle avoidance, excavation, and transport. A public LinkedIn team post also describes a working autonomous rover developed for Caterpillar Autonomy Challenge 2026 at IIT Madras.",
+        role: "Named as a member of Team NeuroXII Labs; the public team post does not specify individual responsibilities.",
+        teamSize: 11,
+        problem: "Navigate and complete construction tasks in a simulated environment without relying on GPS; the later challenge post describes an autonomous rover for construction- and mining-inspired tasks.",
+        methodology: "The existing project description covers onboard localization, path planning, obstacle avoidance, and excavation/transport. The LinkedIn team post describes integrated perception, navigation, and control, without identifying individual modules or implementation details.",
         technologyStack: {
           "AI and computer vision": ["Depth perception"],
           "Software and systems": ["Localization", "Path planning", "Obstacle avoidance"]
         },
         architecture: "Perception → localization → path planning → motion and excavation control.",
         outcomes: [],
-        limitations: ["No physical rover or field deployment is documented.", "No implementation diagram or test data is included.", "Navigation and task metrics are not reported."],
+        limitations: ["The team post does not specify hardware or software modules, and no implementation diagram is linked.", "Navigation accuracy, task completion, autonomy boundaries, and measured energy use are not reported."],
+        developmentStages: [
+          "The existing portfolio description documents simulation work.",
+          "A public team post describes a working autonomous rover developed for the Caterpillar Autonomy Challenge 2026."
+        ],
+        competitionTimeline: [
+          "A public LinkedIn team post says the rover was developed for the Caterpillar Autonomy Challenge 2026 at IIT Madras.",
+          "The LinkedIn profile headline lists Autonomy Challenge 2026 finalist status; this is self-reported, and no official result link was found."
+        ],
+        achievements: [
+          "Profile-reported Autonomy Challenge 2026 finalist status; official competition results have not been independently verified."
+        ],
+        narrativeSections: [
+          {
+            heading: "System description",
+            paragraphs: [
+              "The existing project description covers a simulated off-world mission, GPS-free operation, onboard localization, path planning, obstacle avoidance, remote-control constraints, and excavation/transport tasks. It also mentions optimizing mass and energy use.",
+              "A public LinkedIn team post by Navinbabu M M names Dhanushya T in the Team NeuroXII Labs roster and describes a working rover developed for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The post describes team-level integration of perception, navigation, and control; it does not identify individual contributions, hardware, software stack, measurements, or field deployment."
+            ]
+          },
+          {
+            heading: "Role, results, and limitations",
+            paragraphs: [
+              "The team post supports project participation but does not assign specific engineering work to individual team members. The LinkedIn profile headline reports finalist status; an official selection or result record was not available. Navigation accuracy, task completion, autonomy boundaries, and measured energy use are not reported."
+            ]
+          }
+        ],
         evidence: [],
-        links: { notes: "rover.html" }
+        links: {
+          notes: "rover.html",
+          "LinkedIn team post": "https://www.linkedin.com/feed/update/urn:li:activity:7429721679129477120/",
+          "LinkedIn profile": "https://www.linkedin.com/in/dhanushya-t-1586aa329"
+        }
       }
     },
     {
       id: "bodega",
       title: "Bodega — A Place to Feel Fresh Groceries",
-      category: "Full-stack web application",
-      shortDescription: "A MERN-stack grocery retail application with product discovery, customer flows, and reusable interface components.",
-      status: "Project brief supplied",
-      overviewImages: [],
+      category: "Full-stack e-commerce application",
+      shortDescription: "A grocery e-commerce app developed during a MERN internship, covering responsive interfaces, REST APIs, authentication, and MongoDB.",
+      status: "LinkedIn post describes deployment; current live URLs not verified",
+      overviewImages: [
+        {
+          src: "Images/Bodega_01.jpg",
+          alt: "Bodega grocery storefront interface shown in the LinkedIn demo video poster."
+        }
+      ],
       details: {
-        abstract: "A grocery retail application with separate public frontend and backend repositories.",
-        role: "Individual contribution not yet supplied",
+        abstract: "BODEGA is a full-stack grocery e-commerce application developed as part of a Modern MERN Stack Internship. The LinkedIn post describes it as designed, built, secured, and deployed.",
+        role: "Developed the application as part of a Modern MERN Stack Internship, guided by Surya Sekar.",
         teamSize: null,
-        problem: "Provide product discovery and customer-facing grocery retail flows.",
-        methodology: "A React frontend communicates with a Node.js/Express backend backed by MongoDB.",
+        problem: "Build a complete grocery e-commerce application with responsive user interfaces and connected frontend, API, authentication, and database layers.",
+        methodology: "Built responsive interfaces, developed RESTful APIs, implemented JWT-based user authentication, integrated MongoDB, and worked on deploying both frontend and backend.",
         technologyStack: {
-          "Programming languages": ["JavaScript"],
-          "Frameworks and libraries": ["React", "React Router", "Node.js", "Express.js", "Tailwind CSS", "Material UI"],
-          "Databases and APIs": ["MongoDB", "Mongoose"]
+          "Programming languages": ["JavaScript", "HTML5", "CSS3"],
+          "Frameworks and libraries": ["React.js", "React Router", "Tailwind CSS", "Material UI", "Axios", "Node.js", "Express.js"],
+          "Databases and APIs": ["MongoDB Atlas", "Mongoose", "REST APIs"],
+          "Authentication and security": ["JWT", "Bcrypt", "CORS", "Dotenv"],
+          "Tools and deployment": ["Git", "GitHub", "Postman", "Render", "Netlify"]
         },
-        architecture: "React client → Express API → MongoDB.",
+        architecture: "React frontend → REST APIs / Express backend → MongoDB Atlas.",
         outcomes: [],
-        limitations: ["Individual contributions are not documented.", "Test results are not supplied.", "No live demo URL is available."],
-        evidence: [],
+        contributions: [
+          "Built responsive user interfaces.",
+          "Developed RESTful APIs.",
+          "Implemented secure user authentication.",
+          "Integrated MongoDB.",
+          "Worked on deployment of the frontend and backend."
+        ],
+        developmentStages: [],
+        limitations: ["The LinkedIn post reports deployment, but does not provide current live frontend or backend URLs.", "No test results or quantitative outcomes were supplied."],
+        narrativeSections: [
+          {
+            heading: "Product and architecture",
+            paragraphs: [
+              "The existing public frontend repository includes product, cart, wishlist, orders, and admin components. The Node.js/Express backend connects to MongoDB with Mongoose and currently exposes user routes.",
+              "The LinkedIn demo video shows the grocery storefront UI. The image used in the overview and evidence gallery is a locally saved preview still from that user-authored video."
+            ]
+          },
+          {
+            heading: "Internship work and development",
+            paragraphs: [
+              "The LinkedIn post attributes the work to a Modern MERN Stack Internship guided by Surya Sekar. It describes debugging API issues and deployment as learning challenges. Exact project dates, team size, test results, and current deployment URLs were not included."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
+        evidence: [
+          {
+            src: "Images/Bodega_01.jpg",
+            alt: "Bodega grocery storefront interface shown in the LinkedIn demo video poster.",
+            caption: "Preview still from the Bodega demo video attached to the LinkedIn post."
+          }
+        ],
         links: {
+          "LinkedIn post": "https://www.linkedin.com/feed/update/urn:li:activity:7474871933839249408/",
           frontend: "https://github.com/Dhanushya5642/Bodega-frontend",
           backend: "https://github.com/Dhanushya5642/Bodega-backend"
         }
@@ -127,6 +231,24 @@
         architecture: "Market data retrieval → indicators and risk analysis → weighted score → React interface and CSV export.",
         outcomes: [],
         limitations: ["Repository-reported tests were not rerun for this portfolio update.", "No investment return or recommendation-quality claim is made.", "Sentiment analysis is future work."],
+        narrativeSections: [
+          {
+            heading: "Analysis workflow",
+            paragraphs: [
+              "The public repository documents daily OHLCV retrieval, SMA/RSI and historical risk indicators, company fundamentals, and an explainable 0–100 score across four pillars: technical trend, momentum, fundamentals, and risk.",
+              "It describes dynamic score-weight renormalization for missing inputs, stock comparison, source/freshness labels, and CSV export. The documented market-data source is yfinance; sentiment is listed as future work, not an implemented pillar."
+            ]
+          },
+          {
+            heading: "Role, results, and next steps",
+            paragraphs: [
+              "The repository includes FastAPI and React/TypeScript frontend code, scoring documentation, and tests. Its README reports 17 passing backend tests and a successful frontend build; these project-reported checks were not rerun for this portfolio change.",
+              "No investment return or recommendation quality is claimed, and data provenance should remain visible in any results. Individual contributions are not documented."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
         evidence: [],
         links: {
           github: "https://github.com/Dhanushya5642/InvestIQ",
@@ -153,6 +275,22 @@
         architecture: "",
         outcomes: [],
         limitations: ["No dataset, model, sensor setup, evaluation, or repository is documented.", "No diagnosis performance or deployment claim is made."],
+        narrativeSections: [
+          {
+            heading: "Current description",
+            paragraphs: [
+              "The existing project page says the system uses camera input and infrared analysis for plant-disease prediction. It does not specify the crop or disease classes, sensing hardware, data collection, model, evaluation, or whether the prototype was validated."
+            ]
+          },
+          {
+            heading: "Evidence and contribution to add",
+            paragraphs: [
+              "No source code, project repository, test results, images, or contribution breakdown are available in this workspace. Add these before describing diagnosis performance or deployment."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
         evidence: [],
         links: { notes: "plant.html" }
       }
@@ -255,6 +393,26 @@
     appendDetailSection(body, "Architecture", project.details.architecture);
     appendDetailSection(body, "Limitations", project.details.limitations);
     appendDetailSection(body, "Outcomes", project.details.outcomes);
+    appendDetailSection(body, "Contributions", project.details.contributions);
+    appendDetailSection(body, "Achievements", project.details.achievements);
+
+    (project.details.narrativeSections || []).forEach((detail) => {
+      if (!detail || !detail.heading || !Array.isArray(detail.paragraphs) || detail.paragraphs.length === 0) return;
+      const section = document.createElement("section");
+      section.className = "project-detail-section";
+      const sectionHeading = document.createElement("h4");
+      sectionHeading.textContent = detail.heading;
+      section.append(sectionHeading);
+      detail.paragraphs.forEach((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        section.append(paragraph);
+      });
+      body.append(section);
+    });
+
+    appendDetailSection(body, "Development stages", project.details.developmentStages);
+    appendDetailSection(body, "Competition timeline", project.details.competitionTimeline);
 
     const stackEntries = Object.entries(project.details.technologyStack || {})
       .filter(([, values]) => Array.isArray(values) && values.length > 0);
@@ -276,10 +434,39 @@
     evidence.className = "project-detail-section";
     const evidenceHeading = document.createElement("h4");
     evidenceHeading.textContent = "Evidence gallery";
-    const evidenceEmpty = document.createElement("div");
-    evidenceEmpty.className = "project-evidence-empty";
-    evidenceEmpty.textContent = "Evidence has not been supplied yet.";
-    evidence.append(evidenceHeading, evidenceEmpty);
+    evidence.append(evidenceHeading);
+    const evidenceItems = Array.isArray(project.details.evidence) ? project.details.evidence : [];
+    if (evidenceItems.length > 0) {
+      const gallery = document.createElement("div");
+      gallery.className = "project-evidence-grid";
+      evidenceItems.forEach((item) => {
+        if (!item || typeof item.src !== "string" || !item.src) return;
+        const figure = document.createElement("figure");
+        figure.className = "project-evidence-item";
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.alt || `${project.title} project evidence`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => {
+          image.hidden = true;
+          console.error(`Unable to load project evidence image "${item.src}".`);
+        }, { once: true });
+        figure.append(image);
+        if (item.caption) {
+          const caption = document.createElement("figcaption");
+          caption.textContent = item.caption;
+          figure.append(caption);
+        }
+        gallery.append(figure);
+      });
+      evidence.append(gallery);
+    } else {
+      const evidenceEmpty = document.createElement("div");
+      evidenceEmpty.className = "project-evidence-empty";
+      evidenceEmpty.textContent = "Evidence has not been supplied yet.";
+      evidence.append(evidenceEmpty);
+    }
     body.append(evidence);
 
     const links = Object.entries(project.details.links || {})
@@ -491,6 +678,7 @@
       image.classList.remove("is-visible");
       image.hidden = false;
       image.alt = selectedImage.alt || `${title}, image ${currentIndex + 1}`;
+      image.style.objectPosition = selectedImage.position || "center";
       imageStatus.hidden = true;
       image.onload = () => image.classList.add("is-visible");
       image.onerror = () => {
