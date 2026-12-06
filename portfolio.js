@@ -1,4 +1,108 @@
 (() => {
+  const autonomousRoverImages = [
+    {
+      src: "Images/Autonomy_01.png",
+      alt: "Team NeuroXII Labs title graphic associated with the rover project.",
+      caption: "Team NeuroXII Labs."
+    },
+    {
+      src: "Images/Autonomy_02.png",
+      alt: "Prototype construction rover on grass, showing its chassis, wheels, and front bucket.",
+      caption: "Construction-rover prototype on grass."
+    },
+    {
+      src: "Images/Autonomy_03.png",
+      alt: "Construction rover with a front bucket positioned on uneven soil.",
+      caption: "Rover positioned on uneven terrain."
+    },
+    {
+      src: "Images/Autonomy_04.png",
+      alt: "Team members posed at the Caterpillar Autonomy Challenge display with a rover in front.",
+      caption: "Team and rover at the Caterpillar Autonomy Challenge."
+    },
+    {
+      src: "Images/Autonomy_05.png",
+      alt: "Construction rover using its front bucket on rough gravel terrain.",
+      caption: "Rover working on rough terrain."
+    },
+    {
+      src: "Images/Autonomy_06.png",
+      alt: "Team members gathered around the rover during a project setup session.",
+      caption: "Team members working around the rover."
+    },
+    {
+      src: "Images/Autonomy_07.png",
+      alt: "Caterpillar 100 Years and Shaastra 2026 event banner.",
+      caption: "Caterpillar and Shaastra 2026 event banner."
+    },
+    {
+      src: "Images/Autonomy_08.png",
+      alt: "Microcontroller board and Jetson Orin Nano shown in a bench setup.",
+      caption: "Microcontroller and Jetson Orin Nano bench setup."
+    },
+    {
+      src: "Images/Autonomy_09.png",
+      alt: "STM32 board and Jetson Orin Nano shown with a small wheeled test platform.",
+      caption: "STM32 and Jetson Orin Nano test setup."
+    },
+    {
+      src: "Images/Autonomy_10.png",
+      alt: "Laser-cut bucket-arm and wheel-spoke components arranged for assembly.",
+      caption: "Laser-cut bucket-arm and spoke components."
+    },
+    {
+      src: "Images/Autonomy_11.png",
+      alt: "Desktop 3D printer during a component fabrication run.",
+      caption: "3D-printing setup."
+    },
+    {
+      src: "Images/Autonomy_12.png",
+      alt: "Slicer preview of a treaded circular component on a 3D-printer bed.",
+      caption: "Slicer preview of a treaded component."
+    },
+    {
+      src: "Images/Autonomy_13.png",
+      alt: "Prototype wheel with a rim and spokes held for inspection.",
+      caption: "Wheel and rim prototype."
+    }
+  ];
+
+  const bodegaImages = [
+    {
+      src: "Images/Bodega_01.png",
+      alt: "Bodega branded splash screen with grocery delivery and freshness highlights.",
+      caption: "Bodega splash screen."
+    },
+    {
+      src: "Images/Bodega_02.png",
+      alt: "Bodega sign-in page with grocery artwork and a login form.",
+      caption: "Bodega sign-in page."
+    },
+    {
+      src: "Images/Bodega_03.png",
+      alt: "Bodega storefront showing product search, navigation, and grocery categories.",
+      caption: "Bodega storefront and product categories."
+    },
+    {
+      src: "Images/Bodega_04.png",
+      alt: "Bodega About page with its brand story and storefront image.",
+      caption: "Bodega About page."
+    },
+    {
+      src: "Images/Bodega_05.png",
+      alt: "Bodega admin dashboard displaying a customer records table.",
+      caption: "Bodega admin dashboard preview."
+    }
+  ];
+
+  const monocularDepthImages = [
+    {
+      src: "Images/Monocular_01.png",
+      alt: "Caterpillar Tech Challenge 2026 participation certificates, event notebook, and team lanyards.",
+      caption: "Caterpillar Tech Challenge 2026 certificates and team badges."
+    }
+  ];
+
   const projects = [
     {
       id: "spectral-x",
@@ -49,7 +153,7 @@
       category: "AI & computer vision",
       shortDescription: "A single-camera perception pipeline combining object detection and monocular depth estimation for driver-awareness research.",
       status: "Implementation details incomplete",
-      overviewImages: [],
+      overviewImages: monocularDepthImages,
       details: {
         abstract: "The public MonocularDepth repository combines Ultralytics YOLO object detection with MiDaS depth estimation.",
         role: "Individual contribution not yet supplied",
@@ -81,7 +185,7 @@
         ],
         competitionTimeline: [],
         achievements: [],
-        evidence: [],
+        evidence: monocularDepthImages,
         links: {
           github: "https://github.com/Dhanushya5642/MonocularDepth",
           video: "https://github.com/Dhanushya5642/MonocularDepth/blob/master/output.mp4",
@@ -91,26 +195,36 @@
     },
     {
       id: "autonomous-rover",
-      title: "Autonomous Rover Using Depth AI",
+      title: "Caterpillar Autonomy Challenge 2026 — Autonomous Construction Rover",
       category: "Robotics & autonomy",
-      shortDescription: "A construction rover project spanning simulated GPS-free navigation and a team-built autonomous rover for Caterpillar Autonomy Challenge 2026.",
-      status: "Team post describes a working rover; finalist status is profile-reported",
-      overviewImages: [],
+      shortDescription: "Team construction-rover project for lunar-style excavation and berm building, targeting GPS-independent navigation and depth perception.",
+      status: "Team post describes a working rover; proposed system details and finalist status are not independently verified",
+      overviewImages: autonomousRoverImages,
       details: {
-        abstract: "A construction-rover project covering simulated GPS-free navigation, localization, path planning, obstacle avoidance, excavation, and transport. A public LinkedIn team post also describes a working autonomous rover developed for Caterpillar Autonomy Challenge 2026 at IIT Madras.",
+        abstract: "A team construction-rover project for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The public team post describes a working rover and team-level perception, navigation, and control. The supplied project brief outlines a lunar-style construction mission involving GPS-independent navigation, depth-based terrain perception, excavation, material transport, and berm construction; the detailed system architecture and technology stack below are proposed rather than confirmed integrations.",
         role: "Named as a member of Team NeuroXII Labs; the public team post does not specify individual responsibilities.",
         teamSize: 11,
-        problem: "Navigate and complete construction tasks in a simulated environment without relying on GPS; the later challenge post describes an autonomous rover for construction- and mining-inspired tasks.",
-        methodology: "The existing project description covers onboard localization, path planning, obstacle avoidance, and excavation/transport. The LinkedIn team post describes integrated perception, navigation, and control, without identifying individual modules or implementation details.",
+        problem: "",
+        methodology: "",
         technologyStack: {
-          "AI and computer vision": ["Depth perception"],
-          "Software and systems": ["Localization", "Path planning", "Obstacle avoidance"]
+          "Proposed embedded computing": ["NVIDIA Jetson"],
+          "Proposed depth perception": ["Luxonis OAK-D Lite depth camera"],
+          "Proposed sensors": ["IMU", "Wheel encoders"],
+          "Proposed programming and robotics software": ["C++", "Python", "ROS 2", "OpenCV", "RViz2", "TF2"],
+          "Proposed communication": ["DDS over Wi-Fi"]
         },
-        architecture: "Perception → localization → path planning → motion and excavation control.",
+        technologyStackHeading: "Hardware and Technology Stack",
+        evidenceHeading: "Project Images and Evidence",
+        architecture: "",
         outcomes: [],
-        limitations: ["The team post does not specify hardware or software modules, and no implementation diagram is linked.", "Navigation accuracy, task completion, autonomy boundaries, and measured energy use are not reported."],
+        contributions: [],
+        limitations: [
+          "The public team post does not identify which hardware or software components were integrated into the challenge rover.",
+          "Individual responsibilities, project dates, test conditions, navigation performance, task results, and energy measurements were not supplied.",
+          "The proposed mission workflow and technology stack are not verified test results; finalist status remains self-reported without an official result link."
+        ],
         developmentStages: [
-          "The existing portfolio description documents simulation work.",
+          "The earlier project description documents simulation work for GPS-free navigation.",
           "A public team post describes a working autonomous rover developed for the Caterpillar Autonomy Challenge 2026."
         ],
         competitionTimeline: [
@@ -122,20 +236,65 @@
         ],
         narrativeSections: [
           {
-            heading: "System description",
+            heading: "Project Overview",
             paragraphs: [
-              "The existing project description covers a simulated off-world mission, GPS-free operation, onboard localization, path planning, obstacle avoidance, remote-control constraints, and excavation/transport tasks. It also mentions optimizing mass and energy use.",
-              "A public LinkedIn team post by Navinbabu M M names Dhanushya T in the Team NeuroXII Labs roster and describes a working rover developed for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The post describes team-level integration of perception, navigation, and control; it does not identify individual contributions, hardware, software stack, measurements, or field deployment."
+              "Core objective: demonstrate autonomous, energy-efficient robotic construction for lunar-style environments by combining embedded AI, computer vision, robotics, and intelligent navigation.",
+              "A public LinkedIn team post by Navinbabu M M names Dhanushya T in the Team NeuroXII Labs roster and describes a working rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras. It reports team-level perception, navigation, and control, but does not assign individual responsibilities."
             ]
           },
           {
-            heading: "Role, results, and limitations",
+            heading: "Problem Statement",
             paragraphs: [
-              "The team post supports project participation but does not assign specific engineering work to individual team members. The LinkedIn profile headline reports finalist status; an official selection or result record was not available. Navigation accuracy, task completion, autonomy boundaries, and measured energy use are not reported."
+              "Autonomous construction for simulated lunar missions must handle unfamiliar terrain, boulders and craters, sand excavation, material transport, and berm construction without continuous human intervention. The rover is intended to operate without GPS, use energy efficiently, and meet competition safety and operating constraints."
             ]
-          }
+          },
+          {
+            heading: "Proposed Solution",
+            paragraphs: [
+              "The proposed rover combines depth-based environmental perception, localization, obstacle avoidance, path planning, motor control, and automated excavation and dumping mechanisms. The intended mission is to collect sand in an excavation zone, transport it, and deposit it in a construction zone to form a berm.",
+              "ROS 2 communication and telemetry are proposed for robot monitoring and coordination, with the goal of reducing reliance on manual control. These are design intentions; the available evidence does not establish that every listed module or component has been integrated or validated."
+            ]
+          },
+          {
+            heading: "System Architecture",
+            paragraphs: [
+              "Proposed modules:",
+              "1. Rover movement and motor-feedback control.",
+              "2. Depth-based perception and obstacle detection.",
+              "3. GPS-independent localization and navigation.",
+              "4. Autonomous decision-making and path planning.",
+              "5. Excavation, material transport, and deposition for berm construction.",
+              "6. Control-room monitoring, telemetry, and visualization."
+            ]
+          },
+          {
+            heading: "Autonomous Mission Workflow",
+            paragraphs: [
+              "Proposed autonomous mission workflow: Start Zone → Terrain Perception → GPS-Independent Localization → Path Planning → Excavation Zone → Sand Collection → Transport → Deposition Zone → Berm Construction.",
+              "This sequence describes the intended mission, not a verified execution trace."
+            ]
+          },
+          {
+            heading: "Expected Outcome",
+            paragraphs: [
+              "The intended outcome is a robust rover that can navigate challenging terrain, excavate and place sand, and construct a berm with minimal human intervention. The project aims to improve construction productivity and autonomy while reducing energy use within the challenge rules; no such improvements or performance results have been measured in the supplied evidence."
+            ]
+          },
+          {
+            heading: "Competition Participation",
+            paragraphs: [
+              "The public team post describes Team NeuroXII Labs developing a working rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The profile headline's finalist claim remains self-reported; no official competition result or ranking was supplied."
+            ]
+          },
+          {
+            heading: "Current Status and Limitations",
+            paragraphs: [
+              "The team post describes a working rover and team-level perception, navigation, and control. The supplied hardware and fabrication images provide project context but do not by themselves establish that the proposed Jetson, OAK-D Lite, IMU, wheel encoders, ROS 2, or other components were integrated into the challenge rover.",
+              "No individual contribution breakdown, dates, test protocol, quantitative results, energy measurements, or official finalist verification are available."
+            ]
+          },
         ],
-        evidence: [],
+        evidence: autonomousRoverImages,
         links: {
           notes: "rover.html",
           "LinkedIn team post": "https://www.linkedin.com/feed/update/urn:li:activity:7429721679129477120/",
@@ -149,12 +308,7 @@
       category: "Full-stack e-commerce application",
       shortDescription: "A grocery e-commerce app developed during a MERN internship, covering responsive interfaces, REST APIs, authentication, and MongoDB.",
       status: "LinkedIn post describes deployment; current live URLs not verified",
-      overviewImages: [
-        {
-          src: "Images/Bodega_01.jpg",
-          alt: "Bodega grocery storefront interface shown in the LinkedIn demo video poster."
-        }
-      ],
+      overviewImages: bodegaImages,
       details: {
         abstract: "BODEGA is a full-stack grocery e-commerce application developed as part of a Modern MERN Stack Internship. The LinkedIn post describes it as designed, built, secured, and deployed.",
         role: "Developed the application as part of a Modern MERN Stack Internship, guided by Surya Sekar.",
@@ -184,7 +338,7 @@
             heading: "Product and architecture",
             paragraphs: [
               "The existing public frontend repository includes product, cart, wishlist, orders, and admin components. The Node.js/Express backend connects to MongoDB with Mongoose and currently exposes user routes.",
-              "The LinkedIn demo video shows the grocery storefront UI. The image used in the overview and evidence gallery is a locally saved preview still from that user-authored video."
+              "The supplied screenshots show the Bodega splash screen, sign-in page, storefront, About page, and admin dashboard."
             ]
           },
           {
@@ -196,13 +350,7 @@
         ],
         competitionTimeline: [],
         achievements: [],
-        evidence: [
-          {
-            src: "Images/Bodega_01.jpg",
-            alt: "Bodega grocery storefront interface shown in the LinkedIn demo video poster.",
-            caption: "Preview still from the Bodega demo video attached to the LinkedIn post."
-          }
-        ],
+        evidence: bodegaImages,
         links: {
           "LinkedIn post": "https://www.linkedin.com/feed/update/urn:li:activity:7474871933839249408/",
           frontend: "https://github.com/Dhanushya5642/Bodega-frontend",
@@ -420,7 +568,7 @@
       const stackSection = document.createElement("section");
       stackSection.className = "project-detail-section";
       const stackHeading = document.createElement("h4");
-      stackHeading.textContent = "Technology stack";
+      stackHeading.textContent = project.details.technologyStackHeading || "Technology stack";
       stackSection.append(stackHeading);
       stackEntries.forEach(([groupName, values]) => {
         const groupHeading = document.createElement("strong");
@@ -433,7 +581,7 @@
     const evidence = document.createElement("section");
     evidence.className = "project-detail-section";
     const evidenceHeading = document.createElement("h4");
-    evidenceHeading.textContent = "Evidence gallery";
+    evidenceHeading.textContent = project.details.evidenceHeading || "Evidence gallery";
     evidence.append(evidenceHeading);
     const evidenceItems = Array.isArray(project.details.evidence) ? project.details.evidence : [];
     if (evidenceItems.length > 0) {
