@@ -588,7 +588,27 @@
     }
   ];
 
-  const mediaByProject = new Map(projects.map((project) => [project.id, project.overviewImages]));
+  const projectSlots = [
+    { projectId: "depth-ai" },
+    { projectId: "autonomous-rover" },
+    { projectId: "flynova-resq" },
+    { projectId: "spectral-x" },
+    { projectId: "bodega" },
+    // Replace this reserved slot with the new project's ID when its data is ready.
+    { reserved: true },
+    { projectId: "plant-disease" }
+  ];
+  const projectsById = new Map(projects.map((project) => [project.id, project]));
+  const orderedProjects = projectSlots.flatMap((slot, index) => {
+    if (slot.reserved) return [];
+    const project = projectsById.get(slot.projectId);
+    if (!project) {
+      console.error(`No project data is configured for slot "${slot.projectId}".`);
+      return [];
+    }
+    return [{ project, position: index + 1 }];
+  });
+  const mediaByProject = new Map(orderedProjects.map(({ project }) => [project.id, project.overviewImages]));
   const projectList = document.getElementById("project-list");
   let previouslyFocusedElement = null;
 
@@ -789,7 +809,7 @@
   };
 
   if (projectList) {
-    projects.forEach((project, index) => {
+    orderedProjects.forEach(({ project, position }, index) => {
       const article = document.createElement("article");
       article.className = `case-study${index === 0 ? " case-study-featured" : ""}`;
       article.id = project.id;
@@ -806,7 +826,7 @@
       const caseIndex = document.createElement("span");
       caseIndex.className = "case-index";
       caseIndex.setAttribute("aria-hidden", "true");
-      caseIndex.textContent = String(index + 1).padStart(2, "0");
+      caseIndex.textContent = String(position).padStart(2, "0");
       head.append(headingWrap, caseIndex);
 
       const carousel = document.createElement("div");
