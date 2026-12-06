@@ -19,6 +19,12 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+body * {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
