@@ -133,6 +133,24 @@
     }
   ];
 
+  const flyNovaImages = [
+    {
+      src: "Images/Flynova_01.jpeg",
+      alt: "FlyNova branding with a drone-and-camera logo and AI-powered drone tagline.",
+      caption: "FlyNova ResQ branding."
+    },
+    {
+      src: "Images/Flynova_02.jpeg",
+      alt: "Multirotor drone with a central mounted camera and sensor assembly on grass.",
+      caption: "Multirotor drone platform."
+    },
+    {
+      src: "Images/Flynova_03.jpeg",
+      alt: "RescueEye dashboard concept showing a tactical map and RGB and thermal camera panels.",
+      caption: "RescueEye command-center dashboard concept."
+    }
+  ];
+
   const projects = [
     {
       id: "spectral-x",
@@ -389,51 +407,84 @@
       }
     },
     {
-      id: "invest-iq",
-      title: "Multi-Factor Investment Intelligent Platform",
-      category: "Data analysis & web platform",
-      shortDescription: "SmartInvest / Invest IQ analyzes market history, technical and fundamental factors, risk, comparisons, and exports.",
-      status: "Project brief supplied",
-      overviewImages: [],
+      id: "flynova-resq",
+      title: "FlyNova ResQ",
+      category: "Artificial Intelligence · Robotics · Autonomous Systems",
+      shortDescription: "An AI-powered autonomous drone-based disaster response system combining edge AI, multimodal perception, survivor detection, hazard assessment, and intelligent rescue planning to improve search-and-rescue operations.",
+      status: "Project brief supplied — implementation and validation status unverified",
+      overviewImages: flyNovaImages,
       details: {
-        abstract: "Daily OHLCV retrieval and an explainable 0–100 score across technical trend, momentum, fundamentals, and risk.",
-        role: "Individual contribution not yet supplied",
+        abstract: "",
+        role: "Not supplied",
         teamSize: null,
-        problem: "Present market history and multiple investment-analysis factors in a consistent, explainable interface.",
-        methodology: "Retrieve market data, calculate technical and fundamental indicators, apply dynamic score-weight renormalization, and export results.",
+        problem: "",
+        methodology: "",
+        technologyStackHeading: "Technology Summary",
         technologyStack: {
-          "Programming languages": ["Python", "TypeScript"],
-          "Frameworks and libraries": ["FastAPI", "React"],
-          "Databases and APIs": ["yfinance"]
+          "Edge computing and sensors": [
+            "Qualcomm RB5 Robotics Development Kit",
+            "RGB camera",
+            "Thermal camera",
+            "GPS/GNSS",
+            "IMU",
+            "LiDAR"
+          ],
+          "AI and multimodal perception": [
+            "YOLO11",
+            "YOLO11-Pose",
+            "LSTM",
+            "XGBoost",
+            "RGB–thermal fusion"
+          ],
+          "Navigation and autonomy": ["Visual-inertial odometry (VIO)", "SLAM", "Obstacle avoidance"],
+          "RescueEye dashboard": ["React", "TypeScript", "MapLibre"]
         },
-        architecture: "Market data retrieval → indicators and risk analysis → weighted score → React interface and CSV export.",
+        architecture: "",
         outcomes: [],
-        limitations: ["Repository-reported tests were not rerun for this portfolio update.", "No investment return or recommendation-quality claim is made.", "Sentiment analysis is future work."],
         narrativeSections: [
           {
-            heading: "Analysis workflow",
+            heading: "Project Overview",
             paragraphs: [
-              "The public repository documents daily OHLCV retrieval, SMA/RSI and historical risk indicators, company fundamentals, and an explainable 0–100 score across four pillars: technical trend, momentum, fundamentals, and risk.",
-              "It describes dynamic score-weight renormalization for missing inputs, stock comparison, source/freshness labels, and CSV export. The documented market-data source is yfinance; sentiment is listed as future work, not an implemented pillar."
+              "FlyNova ResQ is described as an AI-powered autonomous drone-based disaster response system intended to improve the speed, accuracy, and safety of search-and-rescue operations during floods, fires, landslides, and building collapses.",
+              "The supplied brief outlines a design using a Qualcomm RB5 Robotics Development Kit with RGB and thermal cameras, GPS/GNSS, IMU, and LiDAR for navigation, environmental perception, and survivor detection. Hardware integration and field validation have not been independently documented."
             ]
           },
           {
-            heading: "Role, results, and next steps",
+            heading: "AI and Multimodal Perception",
             paragraphs: [
-              "The repository includes FastAPI and React/TypeScript frontend code, scoring documentation, and tests. Its README reports 17 passing backend tests and a successful frontend build; these project-reported checks were not rerun for this portfolio change.",
-              "No investment return or recommendation quality is claimed, and data provenance should remain visible in any results. Individual contributions are not documented."
+              "The brief assigns YOLO11 to survivor and hazard detection, YOLO11-Pose with LSTM to analysis of observed posture and movement, and XGBoost to hazard severity assessment and rescue prioritization.",
+              "RGB–thermal fusion is intended to support survivor verification using complementary visual and thermal information."
+            ]
+          },
+          {
+            heading: "Autonomous Navigation and Rescue Planning",
+            paragraphs: [
+              "The design targets GPS-available and GPS-denied operation using visual-inertial odometry (VIO), SLAM, and obstacle-avoidance algorithms.",
+              "Dynamic route planning is intended to help teams avoid hazardous areas, while prioritization is designed to support rescue decisions."
+            ]
+          },
+          {
+            heading: "RescueEye Command-Center Dashboard",
+            paragraphs: [
+              "RescueEye is described as a React, TypeScript, and MapLibre dashboard concept for monitoring drone telemetry, visualizing survivor locations and hazard zones, tracking mission progress, generating emergency alerts, and displaying recommended rescue routes."
+            ]
+          },
+          {
+            heading: "Offline Operation and Data Synchronization",
+            paragraphs: [
+              "The supplied description includes offline data logging and automatic synchronization when connectivity is restored, to support continuity during unreliable network access."
+            ]
+          },
+          {
+            heading: "Expected Impact",
+            paragraphs: [
+              "The proposed combination of autonomous navigation, edge AI inference, disaster mapping, and rescue prioritization aims to reduce survivor discovery time, improve situational awareness, and limit rescue personnel's exposure to dangerous environments. These are intended outcomes, not measured results."
             ]
           }
         ],
-        competitionTimeline: [],
-        achievements: [],
-        evidence: [],
-        links: {
-          github: "https://github.com/Dhanushya5642/InvestIQ",
-          architecture: "https://github.com/Dhanushya5642/InvestIQ/blob/main/docs/ARCHITECTURE.md",
-          scoring: "https://github.com/Dhanushya5642/InvestIQ/blob/main/docs/SCORING_METHODOLOGY.md",
-          testing: "https://github.com/Dhanushya5642/InvestIQ/blob/main/docs/TESTING.md"
-        }
+        evidenceHeading: "Project Images",
+        evidence: flyNovaImages,
+        links: {}
       }
     },
     {
@@ -734,6 +785,62 @@
 
   const activeCarousels = new Map();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let decorationEntranceInitialized = false;
+
+  const initializeDecorationEntrance = () => {
+    if (decorationEntranceInitialized) return;
+    decorationEntranceInitialized = true;
+
+    const decorations = Array.from(document.querySelectorAll("#home .hero-geometry .geometry-enter"));
+    if (decorations.length === 0) return;
+
+    const storageKey = "portfolio-geometric-decoration-intro-v1";
+    let hasPlayed = window.__portfolioDecorationIntroPlayed === true;
+    if (!hasPlayed) {
+      try {
+        hasPlayed = window.sessionStorage.getItem(storageKey) === "played";
+      } catch (error) {
+        console.warn("Session storage is unavailable; using an in-page guard for the decoration entrance.", error);
+      }
+    }
+
+    if (hasPlayed) {
+      window.__portfolioDecorationIntroPlayed = true;
+      return;
+    }
+
+    window.__portfolioDecorationIntroPlayed = true;
+    try {
+      window.sessionStorage.setItem(storageKey, "played");
+    } catch (error) {
+      console.warn("Unable to persist the decoration entrance for this session.", error);
+    }
+
+    if (reducedMotion.matches) return;
+
+    const root = document.documentElement;
+    const className = "portfolio-geometry-entering";
+    let remaining = decorations.length;
+    let fallbackTimer;
+
+    const finish = () => {
+      root.classList.remove(className);
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+    };
+
+    decorations.forEach((decoration) => {
+      decoration.addEventListener("animationend", (event) => {
+        if (event.animationName !== "portfolio-geometry-enter") return;
+        remaining -= 1;
+        if (remaining === 0) finish();
+      }, { once: true });
+    });
+
+    root.classList.add(className);
+    fallbackTimer = window.setTimeout(finish, 1200);
+  };
+
+  initializeDecorationEntrance();
 
   const carouselObserver = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
