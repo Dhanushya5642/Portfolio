@@ -100,6 +100,36 @@
       src: "Images/Monocular_01.png",
       alt: "Caterpillar Tech Challenge 2026 participation certificates, event notebook, and team lanyards.",
       caption: "Caterpillar Tech Challenge 2026 certificates and team badges."
+    },
+    {
+      src: "Images/Monocular_02.png.jpeg",
+      alt: "Object-detection output beside a colorized monocular depth map in a desktop application.",
+      caption: "Object detection and colorized depth-estimation output."
+    },
+    {
+      src: "Images/Monocular_03.png.jpeg",
+      alt: "Four students wearing matching blue shirts and lanyards, posing outdoors.",
+      caption: "Students pictured outdoors."
+    },
+    {
+      src: "Images/Monocular_04.png.jpeg",
+      alt: "Wheeled robotics platform with an upright display and connected electronics.",
+      caption: "Wheeled platform with display and electronics."
+    },
+    {
+      src: "Images/Monocular_05.png.jpeg",
+      alt: "Indoor wheeled robotics platform with yellow wheels and exposed electronics.",
+      caption: "Wheeled platform photographed indoors."
+    },
+    {
+      src: "Images/Monocular_06.png.jpeg",
+      alt: "Close-up of a wheeled robotics platform with a small display showing console output.",
+      caption: "Close-up of the platform and display."
+    },
+    {
+      src: "Images/Monocular_07.png.jpeg",
+      alt: "Large group posing in front of a building with a Caterpillar event banner.",
+      caption: "Group photo at a Caterpillar event."
     }
   ];
 
