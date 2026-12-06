@@ -151,47 +151,109 @@
     }
   ];
 
+  const spectralXImages = [
+    {
+      src: "Images/SpectralX_01.jpeg",
+      alt: "Spectral X branding with a quadruped inspection robot.",
+      caption: "Spectral X project branding."
+    },
+    {
+      src: "Images/SpectralX_02.jpeg",
+      alt: "Quadruped inspection robot photographed from the side on a tiled floor.",
+      caption: "Quadruped robot prototype."
+    },
+    {
+      src: "Images/SpectralX_03.jpeg",
+      alt: "Overhead view of the quadruped robot chassis and onboard electronics.",
+      caption: "Robot chassis and electronics."
+    },
+    {
+      src: "Images/SpectralX_04.jpeg",
+      alt: "Illustrative railway-platform scene showing a quadruped robot and a security officer.",
+      caption: "Concept visualization of railway-platform screening."
+    }
+  ];
+
   const projects = [
     {
       id: "spectral-x",
-      title: "Spectral X — Intelligent Railway Security Screening",
-      category: "Robotics & edge sensing",
-      shortDescription: "A proposed railway-screening workflow combining quadruped robotics, near-infrared sensing, multimodal context, and edge-assisted interpretation.",
-      status: "Concept brief — evidence pending",
-      overviewImages: [],
+      title: "Spectral X — Multimodal AI for Narcotics and Explosives Screening",
+      category: "Edge AI · Computer Vision · NIR Spectroscopy · Robotics",
+      shortDescription: "A mobile railway security screening system combining a quadruped robot, a handheld inspection device, multimodal perception, and targeted near-infrared spectroscopy to support rapid, non-invasive preliminary screening of suspicious objects.",
+      status: "Design concept — implementation and validation unverified",
+      overviewImages: spectralXImages,
       details: {
-        abstract: "Railway inspection as a constrained sensing problem: direct a scan at a point of interest, combine visual context with a spot NIR measurement, and treat uncertain readings as inconclusive rather than definitive.",
+        abstract: "",
         role: "Not yet supplied",
         teamSize: null,
-        problem: "The supplied project brief describes a need to inspect constrained railway areas while keeping uncertain measurements from being treated as definitive.",
-        methodology: "The proposed workflow combines mobile visual context, a directed near-infrared scan, confidence-aware edge interpretation, and local record storage.",
+        problem: "",
+        methodology: "",
         technologyStack: {
-          "AI and computer vision": ["Near-infrared sensing", "Sensor fusion", "Edge AI", "Confidence handling"],
-          "Hardware and embedded platforms": ["Quadruped robotics", "Jetson Orin Nano"],
-          "Sensors and peripherals": ["Hamamatsu C14486GA"]
+          "Hardware and sensing": [
+            "NVIDIA Jetson Orin Nano",
+            "Hamamatsu C14486GA NIR spectrometer",
+            "RGB-depth vision",
+            "RGB-thermal vision",
+            "2D LiDAR",
+            "GPS"
+          ],
+          "Processing": [
+            "Edge AI",
+            "Spectral preprocessing",
+            "AI/chemometric models"
+          ]
         },
-        architecture: "Mobile context → directed NIR scan → edge interpretation → local record.",
+        technologyStackHeading: "Technology Summary",
+        architecture: "",
         outcomes: [],
-        limitations: ["Hardware integration is not demonstrated.", "Detection accuracy and operational effectiveness are not measured.", "Team responsibilities are not documented."],
         narrativeSections: [
           {
-            heading: "Architecture and constraints",
+            heading: "Project Overview",
             paragraphs: [
-              "The proposed design names a Hamamatsu C14486GA sensor (approximately 950–1700 nm), a Jetson Orin Nano, confidence-aware results, secure local storage, and later synchronization with an RPF dashboard. Hardware integration, data handling, and system behavior are not demonstrated in this repository.",
-              "The conceptual workflow combines RGB, depth, thermal, and LiDAR context with an operator-directed NIR measurement; uncertain interpretation is treated as inconclusive. This is a brief-derived proposal, not a verified implementation."
+              "Spectral X is a mobile security system designed for rapid, non-invasive preliminary screening of suspected illicit drugs and explosives. It combines a quadruped robot with a handheld inspection device to assist the Railway Protection Force (RPF) in inspecting railway platforms, yards, coaches, luggage, undercarriages, tunnels, and other locations of interest.",
+              "These are intended system capabilities. The supplied materials do not demonstrate completed integration, validated detection performance, or field deployment."
             ]
           },
           {
-            heading: "Role, results, and next steps",
+            heading: "System Architecture and Hardware",
             paragraphs: [
-              "My specific contribution and team responsibilities are not documented yet. No prototype validation, detection accuracy, operational deployment, or real-world security effectiveness is claimed.",
-              "Add the actual system diagram, prototype evidence, role breakdown, test protocol, and limitations when those materials are available."
+              "The quadruped robot is designed to integrate near-infrared (NIR) spectroscopy, 2D LiDAR, RGB-depth vision, RGB-thermal vision, GPS, and an NVIDIA Jetson Orin Nano for edge AI and local processing. These components are intended to support environmental perception, obstacle avoidance, navigation, identifying objects of interest, and targeted inspection.",
+              "The handheld inspection device is intended as a portable alternative for rapid, close-range inspection of suspicious objects and areas. Its implementation and performance have not been demonstrated in the supplied materials."
+            ]
+          },
+          {
+            heading: "Vision-Guided Spot NIR Spectroscopy",
+            paragraphs: [
+              "Stage 1 — Multimodal perception: RGB, depth, thermal, and LiDAR sensing are designed to identify suspicious objects and regions of interest.",
+              "Stage 2 — Targeted spectral acquisition: rather than collecting an extended quantity of spectral data, the design captures a single NIR reflectance spectrum from a selected target using the Hamamatsu C14486GA spectrometer, operating at approximately 950–1700 nm.",
+              "Stage 3 — Edge processing and assessment: the intended local pipeline applies spectral preprocessing and AI/chemometric models to extract screening information and assess the likelihood of a potential match. No specific model names or validation results were supplied; model validation and detection performance are unverified."
+            ]
+          },
+          {
+            heading: "Confidence and Inconclusive Results",
+            paragraphs: [
+              "A positive screening result is intended to include a classification with a confidence assessment and scan-quality assurance; it should not be treated as a confirmed identification.",
+              "When a sample falls outside a model's validated domain, or scan quality is insufficient, the system is designed to report an inconclusive result rather than force an unreliable classification."
+            ]
+          },
+          {
+            heading: "Event Logging and Data Synchronization",
+            paragraphs: [
+              "A detection event may include visual and thermal information, spectral data, timestamps, and location metadata when available.",
+              "The system is designed to store information securely on the device for later transmission to an RPF dashboard. Local processing is intended to support operation without continuous connectivity, with synchronization when a connection becomes available."
+            ]
+          },
+          {
+            heading: "Expected Benefits",
+            paragraphs: [
+              "By combining mobility, multimodal perception, targeted NIR spectroscopy, portable inspection, and edge processing, Spectral X aims to support faster preliminary screening and improve situational awareness in railway security environments. These are intended benefits, not validated field outcomes."
             ]
           }
         ],
         competitionTimeline: [],
         achievements: [],
-        evidence: [],
+        evidenceHeading: "Project Images",
+        evidence: spectralXImages,
         links: {}
       }
     },
@@ -1011,7 +1073,6 @@
     const state = {
       abortController,
       isVisible: !carouselObserver,
-      isHovered: false,
       isFocused: false,
       isTouching: false,
       stopTimer: () => {
@@ -1024,8 +1085,6 @@
         const shouldRun = multipleImages
           && state.isVisible
           && !document.hidden
-          && !reducedMotion.matches
-          && !state.isHovered
           && !state.isFocused
           && !state.isTouching;
 
@@ -1054,14 +1113,6 @@
         pagination.append(dot);
       });
 
-      element.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "touch") state.isHovered = true;
-        state.syncTimer();
-      }, { signal: abortController.signal });
-      element.addEventListener("pointerleave", (event) => {
-        if (event.pointerType !== "touch") state.isHovered = false;
-        state.syncTimer();
-      }, { signal: abortController.signal });
       element.addEventListener("focusin", () => {
         state.isFocused = true;
         state.syncTimer();
@@ -1122,11 +1173,6 @@
     activeCarousels.forEach((state) => state.syncTimer());
   };
   document.addEventListener("visibilitychange", syncCarouselTimers);
-  if (typeof reducedMotion.addEventListener === "function") {
-    reducedMotion.addEventListener("change", syncCarouselTimers);
-  } else {
-    reducedMotion.addListener(syncCarouselTimers);
-  }
   window.addEventListener("pagehide", () => {
     activeCarousels.forEach((state) => state.stopTimer());
   });
