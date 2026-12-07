@@ -2020,7 +2020,7 @@ html.portfolio-geometry-entering #home .geometry-dots {
   cursor: zoom-in;
 }
 
-.achievement-small-image-trigger {
+.achievement.has-small-image .achievement-image-trigger {
   position: absolute;
   z-index: 1;
   top: 50%;
@@ -2412,7 +2412,7 @@ html.portfolio-geometry-entering #home .geometry-dots {
     height: 72px;
   }
 
-  .achievement-small-image-trigger {
+  .achievement.has-small-image .achievement-image-trigger {
     top: 4px;
     right: 8px;
     width: 56px;
@@ -2427,6 +2427,20 @@ html.portfolio-geometry-entering #home .geometry-dots {
   .footer-inner {
     flex-direction: column;
     gap: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .achievement.has-small-image .achievement-image-trigger {
+    right: 6px;
+    width: 48px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 340px) {
+  .achievement.has-small-image .achievement-image-trigger {
+    top: 40px;
   }
 }
 
