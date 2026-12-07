@@ -1335,28 +1335,37 @@ html.portfolio-geometry-entering #home .geometry-dots {
   margin-top: 11px;
 }
 
+.research-highlights {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.research-highlights li::marker {
+  color: var(--blue-strong);
+}
+
+.research-highlights strong {
+  color: var(--ink);
+}
+
 .timeline {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
 }
 
 .achievement {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   padding: 19px 21px;
   border: 1px solid var(--line);
   border-radius: 11px;
   background: var(--surface);
-}
-
-.achievement-year {
-  padding-top: 2px;
-  color: var(--blue-strong);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .achievement h3 {
@@ -1365,7 +1374,7 @@ html.portfolio-geometry-entering #home .geometry-dots {
 }
 
 .achievement p {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 0.82rem;
 }
@@ -1718,7 +1727,10 @@ html.portfolio-geometry-entering #home .geometry-dots {
 
   .achievement {
     grid-template-columns: 1fr;
-    gap: 3px;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
   }
 
   .footer-inner {
