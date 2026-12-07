@@ -610,7 +610,19 @@
   });
   const mediaByProject = new Map(orderedProjects.map(({ project }) => [project.id, project.overviewImages]));
   const projectList = document.getElementById("project-list");
+  const researchExpandButton = document.querySelector("[data-research-toggle]");
+  const researchExpandPanel = document.getElementById("research-expanded");
   let previouslyFocusedElement = null;
+
+  if (researchExpandButton && researchExpandPanel) {
+    researchExpandButton.addEventListener("click", () => {
+      const expanded = researchExpandButton.getAttribute("aria-expanded") !== "true";
+      researchExpandButton.setAttribute("aria-expanded", String(expanded));
+      researchExpandPanel.setAttribute("aria-hidden", String(!expanded));
+      researchExpandPanel.inert = !expanded;
+      researchExpandPanel.classList.toggle("is-open", expanded);
+    });
+  }
 
   const makeTagList = (items) => {
     if (!Array.isArray(items) || items.length === 0) return null;

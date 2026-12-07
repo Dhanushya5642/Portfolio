@@ -135,33 +135,72 @@
 
     <section class="section" id="research" data-nav-section aria-labelledby="research-title">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading research-section-heading">
           <div>
             <p class="eyebrow">03 / Research</p>
             <h2 id="research-title">Research &amp; publications.</h2>
           </div>
-          <p>This work presents a web-based prototype for preliminary multi-domain space mission assessment.</p>
         </div>
         <div class="research-layout">
-          <article class="info-card">
-            <span class="document-label">Research paper</span>
-            <h3>AMDSF: An Agentic Multi-Domain Space Mission Decision Support Framework</h3>
-            <p>AMDSF is a web-based, multi-agent decision-support framework for preliminary space mission assessment. It combines four domain-specific agents for orbital debris screening, space weather assessment, mission feasibility, and satellite coverage through a central mission orchestrator. The framework provides a shared mission context, consolidates domain assessments, and presents traceable recommendations for human review. The prototype demonstrates the integration workflow in simulation mode, while independent validation of its domain results remains future work.</p>
-            <p><a class="text-link" href="Images/AMDSF_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">View Research Paper ↗</a></p>
-            <p><a class="text-link" href="Images/AMDSF_Research_Paper.pdf" download="AMDSF_Research_Paper.pdf">Download PDF ↓</a></p>
+          <article class="info-card research-card">
+            <div class="research-card-top">
+              <div class="research-card-title">
+                <h3>AMDSF</h3>
+                <p class="research-paper-subtitle"><em>Agentic Multi-Domain Space Mission Decision Support Framework</em></p>
+              </div>
+              <figure class="research-certificate">
+                <a class="research-certificate-link" href="Images/ReseearchPaper_01.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Presentation Certificate at full size">
+                  <img class="research-certificate-image" src="Images/ReseearchPaper_01.jpg" alt="Presentation Certificate">
+                </a>
+                <figcaption>Presentation Certificate</figcaption>
+              </figure>
+            </div>
+            <p class="research-summary">An AI-assisted framework combining four specialized agents to support space mission assessment—from orbital debris screening to satellite coverage analysis.</p>
+            <div class="research-tags" aria-label="Research topics">
+              <span class="research-tag">Multi-Agent AI</span>
+              <span class="research-tag">Space Mission Analysis</span>
+              <span class="research-tag">Decision Support</span>
+            </div>
+            <button class="research-expand-toggle" type="button" aria-expanded="false" aria-controls="research-expanded" data-research-toggle>
+              <span>Explore Research</span>
+              <span class="research-expand-arrow" aria-hidden="true">↓</span>
+            </button>
+            <div class="research-expand-panel" id="research-expanded" aria-hidden="true" inert>
+              <div class="research-expand-inner">
+                <div class="research-expanded-grid">
+                  <section class="research-expanded-block">
+                    <h4>What we built</h4>
+                    <p>A multi-agent framework coordinated by a central mission orchestrator.</p>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>Key capabilities</h4>
+                    <ul>
+                      <li>Orbital debris screening with TLE data, SGP4 propagation, Astropy coordinate transformations, KD-tree filtering, and time-of-closest-approach screening.</li>
+                      <li>Rule-based space-weather assessment using relevant indicators and data sources.</li>
+                      <li>Mission feasibility checks for vehicle, payload, orbit, and budget constraints.</li>
+                      <li>Satellite coverage estimates for target visibility, coverage gaps, and revisit time.</li>
+                    </ul>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>Approach</h4>
+                    <p>Simulation-based decision support with human review. Independent validation of domain results remains future work.</p>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>Authors</h4>
+                    <p>Dhivya V., Saradha S., Dhanushya T., and Devadharsini S.</p>
+                    <p class="research-affiliation">Department of Computer Science and Engineering, Sri Eshwar College of Engineering, Coimbatore, India.</p>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>Research paper</h4>
+                    <div class="research-paper-actions">
+                      <a class="research-paper-button" href="Images/AMDSF_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">View Paper</a>
+                      <a class="research-paper-button research-paper-button-secondary" href="Images/AMDSF_Research_Paper.pdf" download="AMDSF_Research_Paper.pdf">Download PDF</a>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
           </article>
-          <aside class="info-card">
-            <span class="document-label">Technical overview</span>
-            <h3 id="research-highlights-title">Technical highlights.</h3>
-            <ul class="research-highlights" aria-labelledby="research-highlights-title">
-              <li><strong>Multi-agent architecture:</strong> Four domain-specific agents coordinated by a mission orchestrator.</li>
-              <li><strong>Orbital debris screening:</strong> TLE data, SGP4 orbit propagation, Astropy coordinate transformations, KD-tree spatial filtering, and time-of-closest-approach screening.</li>
-              <li><strong>Space weather assessment:</strong> Rule-based classification using relevant space-weather indicators and data sources.</li>
-              <li><strong>Mission feasibility:</strong> Rule-based checks of vehicle, payload, orbital, and budget constraints.</li>
-              <li><strong>Satellite coverage:</strong> Initial estimates of target visibility, coverage gaps, and revisit time.</li>
-              <li><strong>Human-in-the-loop decisions:</strong> Consolidated recommendations with assumptions and domain results available for review.</li>
-            </ul>
-          </aside>
         </div>
       </div>
     </section>
@@ -242,13 +281,8 @@
             <p class="eyebrow">06 / Credentials</p>
             <h2 id="certifications-title">Certifications.</h2>
           </div>
-          <p>No certificate images or PDFs were found in this workspace, so there are no unverified credentials displayed.</p>
+          <p>The AMDSF presentation certificate appears with its research entry; no professional certifications are listed here.</p>
         </div>
-        <article class="info-card">
-          <span class="document-label">Certificate gallery</span>
-          <h3>Ready for verified credentials</h3>
-          <p>Add each original certificate or official verification URL with its exact credential title, issuer, issue/expiry dates, and credential ID where appropriate. No certification files are currently available to preview.</p>
-        </article>
       </div>
     </section>
 
