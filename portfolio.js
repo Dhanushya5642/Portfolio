@@ -615,9 +615,14 @@
   const researchCertificateTrigger = document.querySelector("[data-research-certificate]");
   const researchCertificateDialog = document.getElementById("research-certificate-modal");
   const researchCertificateCloseButton = document.querySelector("[data-research-certificate-close]");
+  const researchCertificatePreviewImage = researchCertificateDialog && researchCertificateDialog.querySelector(".research-certificate-modal-body img");
+  const researchCertificatePreviewTitle = document.getElementById("research-certificate-modal-title");
+  const achievementImageTriggers = document.querySelectorAll("[data-achievement-image]");
   const patentExpandButton = document.querySelector("[data-patent-toggle]");
   const patentExpandPanel = document.getElementById("patent-expanded");
   let previouslyFocusedElement = null;
+  let activeImagePreviewTrigger = null;
+  let previousBodyOverflow = "";
 
   if (researchExpandButton && researchExpandPanel) {
     researchExpandButton.addEventListener("click", () => {
@@ -639,11 +644,33 @@
     });
   }
 
-  if (researchCertificateTrigger && researchCertificateDialog && researchCertificateCloseButton) {
-    researchCertificateTrigger.addEventListener("click", () => {
+  if (researchCertificateDialog && researchCertificateCloseButton && researchCertificatePreviewImage && researchCertificatePreviewTitle) {
+    const openImagePreview = (trigger, title) => {
+      const sourceImage = trigger.querySelector("img");
+      if (!sourceImage) return;
+      activeImagePreviewTrigger = trigger;
+      researchCertificatePreviewTitle.textContent = title;
+      researchCertificatePreviewImage.src = sourceImage.currentSrc || sourceImage.src;
+      researchCertificatePreviewImage.alt = sourceImage.alt;
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
       researchCertificateDialog.showModal();
       researchCertificateCloseButton.focus();
+    };
+
+    if (researchCertificateTrigger) {
+      researchCertificateTrigger.addEventListener("click", () => {
+        openImagePreview(researchCertificateTrigger, "Research Presentation Certificate");
+      });
+    }
+
+    achievementImageTriggers.forEach((trigger) => {
+      const achievement = trigger.closest(".achievement");
+      const heading = achievement && achievement.querySelector("h3");
+      if (!heading) return;
+      trigger.addEventListener("click", () => openImagePreview(trigger, heading.textContent.trim()));
     });
+
     researchCertificateCloseButton.addEventListener("click", () => researchCertificateDialog.close());
     researchCertificateDialog.addEventListener("click", (event) => {
       if (event.target === researchCertificateDialog) researchCertificateDialog.close();
@@ -654,7 +681,11 @@
         researchCertificateDialog.close();
       }
     });
-    researchCertificateDialog.addEventListener("close", () => researchCertificateTrigger.focus());
+    researchCertificateDialog.addEventListener("close", () => {
+      document.body.style.overflow = previousBodyOverflow;
+      if (activeImagePreviewTrigger instanceof HTMLElement) activeImagePreviewTrigger.focus();
+      activeImagePreviewTrigger = null;
+    });
   }
 
   const makeTagList = (items) => {

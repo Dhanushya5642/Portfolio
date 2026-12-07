@@ -1661,6 +1661,11 @@ html.portfolio-geometry-entering #home .geometry-dots {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+.research-certificate-modal::backdrop {
+  background: rgba(8, 15, 24, 0.84);
+  backdrop-filter: blur(2px);
+}
+
 .research-certificate-modal-body {
   display: grid;
   min-height: 0;
@@ -1983,6 +1988,56 @@ html.portfolio-geometry-entering #home .geometry-dots {
   border: 1px solid var(--line);
   border-radius: 11px;
   background: var(--surface);
+}
+
+.achievement-copy {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.achievement.has-image {
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 14px;
+}
+
+.achievement.has-small-image {
+  position: relative;
+}
+
+.achievement-image-trigger {
+  display: grid;
+  width: 112px;
+  height: 88px;
+  justify-self: end;
+  place-items: center;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  cursor: zoom-in;
+}
+
+.achievement-small-image-trigger {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 21px;
+  transform: translateY(-50%);
+}
+
+.achievement-image-trigger:hover {
+  border-color: var(--blue-strong);
+}
+
+.achievement-image-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: contain;
 }
 
 .achievement h3 {
@@ -2344,6 +2399,25 @@ html.portfolio-geometry-entering #home .geometry-dots {
 
   .achievement {
     grid-template-columns: 1fr;
+  }
+
+  .achievement.has-image {
+    grid-template-columns: minmax(0, 1fr) 78px;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .achievement-image-trigger {
+    width: 78px;
+    height: 72px;
+  }
+
+  .achievement-small-image-trigger {
+    top: 4px;
+    right: 8px;
+    width: 56px;
+    height: 48px;
+    transform: none;
   }
 
   .timeline {
