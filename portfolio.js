@@ -612,6 +612,11 @@
   const projectList = document.getElementById("project-list");
   const researchExpandButton = document.querySelector("[data-research-toggle]");
   const researchExpandPanel = document.getElementById("research-expanded");
+  const researchCertificateTrigger = document.querySelector("[data-research-certificate]");
+  const researchCertificateDialog = document.getElementById("research-certificate-modal");
+  const researchCertificateCloseButton = document.querySelector("[data-research-certificate-close]");
+  const patentExpandButton = document.querySelector("[data-patent-toggle]");
+  const patentExpandPanel = document.getElementById("patent-expanded");
   let previouslyFocusedElement = null;
 
   if (researchExpandButton && researchExpandPanel) {
@@ -622,6 +627,34 @@
       researchExpandPanel.inert = !expanded;
       researchExpandPanel.classList.toggle("is-open", expanded);
     });
+  }
+
+  if (patentExpandButton && patentExpandPanel) {
+    patentExpandButton.addEventListener("click", () => {
+      const expanded = patentExpandButton.getAttribute("aria-expanded") !== "true";
+      patentExpandButton.setAttribute("aria-expanded", String(expanded));
+      patentExpandPanel.setAttribute("aria-hidden", String(!expanded));
+      patentExpandPanel.inert = !expanded;
+      patentExpandPanel.classList.toggle("is-open", expanded);
+    });
+  }
+
+  if (researchCertificateTrigger && researchCertificateDialog && researchCertificateCloseButton) {
+    researchCertificateTrigger.addEventListener("click", () => {
+      researchCertificateDialog.showModal();
+      researchCertificateCloseButton.focus();
+    });
+    researchCertificateCloseButton.addEventListener("click", () => researchCertificateDialog.close());
+    researchCertificateDialog.addEventListener("click", (event) => {
+      if (event.target === researchCertificateDialog) researchCertificateDialog.close();
+    });
+    researchCertificateDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        researchCertificateDialog.close();
+      }
+    });
+    researchCertificateDialog.addEventListener("close", () => researchCertificateTrigger.focus());
   }
 
   const makeTagList = (items) => {

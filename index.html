@@ -30,7 +30,7 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#research">Research &amp; Publications</a>
-        <a href="#patent">Patent</a>
+        <a href="#patent">Patent &amp; Innovation</a>
         <a href="#achievements">Achievements</a>
         <a href="#certifications">Certifications</a>
         <a href="#skills">Technical Skills</a>
@@ -142,96 +142,200 @@
           </div>
         </div>
         <div class="research-layout">
-          <article class="info-card research-card">
-            <div class="research-card-top">
-              <div class="research-card-title">
-                <h3>AMDSF</h3>
-                <p class="research-paper-subtitle"><em>Agentic Multi-Domain Space Mission Decision Support Framework</em></p>
+          <article class="info-card research-info-card">
+            <h3 class="research-title">AMDSF: An Agentic Multi-Domain Space Mission Decision Support Framework</h3>
+            <p class="research-summary">A multi-agent decision-support framework for preliminary space mission assessment. It combines specialized agents for orbital debris screening, space-weather assessment, mission feasibility, and satellite coverage to produce consolidated recommendations for human review.</p>
+            <div class="research-authors">
+              <p class="research-author-list">Dhanushya T · Dhivya V · Devadharsini S · Saradha S</p>
+              <p class="research-affiliation">Department of Computer Science and Engineering, Sri Eshwar College of Engineering, Coimbatore, India.</p>
+            </div>
+            <div class="research-tech-stack" aria-labelledby="research-tech-title">
+              <h4 id="research-tech-title">Tech stack</h4>
+              <div class="research-tags">
+                <span class="research-tag">Python</span>
+                <span class="research-tag">Multi-Agent AI</span>
+                <span class="research-tag">SGP4</span>
+                <span class="research-tag">Astropy</span>
+                <span class="research-tag">KD-Tree Spatial Filtering</span>
+                <span class="research-tag">Rule-Based Assessment</span>
+                <span class="research-tag">Web-Based Decision Support</span>
               </div>
-              <figure class="research-certificate">
-                <a class="research-certificate-link" href="Images/ReseearchPaper_01.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Presentation Certificate at full size">
-                  <img class="research-certificate-image" src="Images/ReseearchPaper_01.jpg" alt="Presentation Certificate">
-                </a>
-                <figcaption>Presentation Certificate</figcaption>
-              </figure>
             </div>
-            <p class="research-summary">An AI-assisted framework combining four specialized agents to support space mission assessment—from orbital debris screening to satellite coverage analysis.</p>
-            <div class="research-tags" aria-label="Research topics">
-              <span class="research-tag">Multi-Agent AI</span>
-              <span class="research-tag">Space Mission Analysis</span>
-              <span class="research-tag">Decision Support</span>
-            </div>
+            <figure class="research-certificate">
+              <button class="research-certificate-trigger" type="button" data-research-certificate aria-label="Open Research Presentation Certificate preview">
+                <img class="research-certificate-image" src="Images/ReseearchPaper_01.jpg" alt="Research presentation certificate for the AMDSF paper">
+              </button>
+              <figcaption>Research Presentation Certificate</figcaption>
+            </figure>
             <button class="research-expand-toggle" type="button" aria-expanded="false" aria-controls="research-expanded" data-research-toggle>
-              <span>Explore Research</span>
+              <span>Explore Research Paper</span>
               <span class="research-expand-arrow" aria-hidden="true">↓</span>
             </button>
             <div class="research-expand-panel" id="research-expanded" aria-hidden="true" inert>
               <div class="research-expand-inner">
                 <div class="research-expanded-grid">
                   <section class="research-expanded-block">
-                    <h4>What we built</h4>
-                    <p>A multi-agent framework coordinated by a central mission orchestrator.</p>
+                    <h4>Research approach</h4>
+                    <p>The central mission orchestrator coordinates four specialized agents and combines their outputs into a consolidated assessment for human review.</p>
                   </section>
-                  <section class="research-expanded-block">
-                    <h4>Key capabilities</h4>
-                    <ul>
-                      <li>Orbital debris screening with TLE data, SGP4 propagation, Astropy coordinate transformations, KD-tree filtering, and time-of-closest-approach screening.</li>
-                      <li>Rule-based space-weather assessment using relevant indicators and data sources.</li>
-                      <li>Mission feasibility checks for vehicle, payload, orbit, and budget constraints.</li>
-                      <li>Satellite coverage estimates for target visibility, coverage gaps, and revisit time.</li>
-                    </ul>
-                  </section>
-                  <section class="research-expanded-block">
-                    <h4>Approach</h4>
-                    <p>Simulation-based decision support with human review. Independent validation of domain results remains future work.</p>
-                  </section>
-                  <section class="research-expanded-block">
-                    <h4>Authors</h4>
-                    <p>Dhivya V., Saradha S., Dhanushya T., and Devadharsini S.</p>
-                    <p class="research-affiliation">Department of Computer Science and Engineering, Sri Eshwar College of Engineering, Coimbatore, India.</p>
-                  </section>
-                  <section class="research-expanded-block">
-                    <h4>Research paper</h4>
-                    <div class="research-paper-actions">
-                      <a class="research-paper-button" href="Images/AMDSF_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">View Paper</a>
-                      <a class="research-paper-button research-paper-button-secondary" href="Images/AMDSF_Research_Paper.pdf" download="AMDSF_Research_Paper.pdf">Download PDF</a>
+                  <section class="research-expanded-block research-components-block">
+                    <h4>Core components</h4>
+                    <div class="research-components">
+                      <article>
+                        <h5>Orbital Debris Screening</h5>
+                        <p>Uses TLE data, SGP4 propagation, Astropy coordinate transformations, KD-tree spatial filtering, and time-of-closest-approach screening.</p>
+                      </article>
+                      <article>
+                        <h5>Space Weather Assessment</h5>
+                        <p>Applies rule-based classification using relevant indicators and data sources.</p>
+                      </article>
+                      <article>
+                        <h5>Mission Feasibility</h5>
+                        <p>Performs rule-based checks of vehicle, payload, orbital, and budget constraints.</p>
+                      </article>
+                      <article>
+                        <h5>Satellite Coverage</h5>
+                        <p>Estimates target visibility, coverage gaps, and revisit time.</p>
+                      </article>
                     </div>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>System workflow</h4>
+                    <ol class="research-workflow" aria-label="Mission inputs flow through the orchestrator and four agents to human review">
+                      <li>Mission Inputs</li>
+                      <li>Mission Orchestrator</li>
+                      <li>Four Specialized Agents</li>
+                      <li>Consolidated Assessment</li>
+                      <li>Human Review</li>
+                    </ol>
+                  </section>
+                  <section class="research-expanded-block">
+                    <h4>Scope and limitations</h4>
+                    <p>This simulation-based framework is for preliminary decision support. Outputs require human review and are not scientifically validated predictions, calibrated collision probabilities, globally optimized plans, or proof of mission readiness.</p>
                   </section>
                 </div>
               </div>
             </div>
           </article>
+          <aside class="research-pdf-column" aria-label="Research paper PDF">
+            <div class="research-pdf-frame">
+              <object class="research-pdf-viewer" data="Images/AMDSF_Research_Paper.pdf" type="application/pdf" aria-label="AMDSF research paper PDF preview">
+                <div class="research-pdf-fallback">
+                  <p>Embedded PDF preview is unavailable in this browser.</p>
+                  <a href="Images/AMDSF_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+                </div>
+              </object>
+            </div>
+            <div class="research-paper-actions">
+              <a class="research-paper-button" href="Images/AMDSF_Research_Paper.pdf" download="AMDSF_Research_Paper.pdf">Download Research Paper</a>
+              <a class="research-paper-button research-paper-button-secondary" href="Images/AMDSF_Research_Paper.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+            </div>
+          </aside>
         </div>
+        <dialog class="project-modal research-certificate-modal" id="research-certificate-modal" aria-labelledby="research-certificate-modal-title">
+          <header class="project-modal-header">
+            <h3 id="research-certificate-modal-title">Research Presentation Certificate</h3>
+            <button class="project-modal-close" type="button" data-research-certificate-close aria-label="Close certificate preview">×</button>
+          </header>
+          <div class="research-certificate-modal-body">
+            <img src="Images/ReseearchPaper_01.jpg" alt="Research presentation certificate for the AMDSF paper">
+          </div>
+        </dialog>
       </div>
     </section>
 
     <section class="section section-alt" id="patent" data-nav-section aria-labelledby="patent-title">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading patent-section-heading">
           <div>
             <p class="eyebrow">04 / Intellectual property</p>
-            <h2 id="patent-title">Patent &amp; intellectual property.</h2>
+            <h2 id="patent-title">Patent &amp; Innovation.</h2>
           </div>
-          <p>A dedicated place for verified patent details. No number, official record, or certificate was found in the supplied workspace.</p>
         </div>
         <div class="patent-layout">
-          <article class="info-card">
-            <span class="document-label">Editable record — details required</span>
-            <h3>Patent record pending source documents</h3>
-            <p><strong>Exact title:</strong> not provided</p>
-            <p><strong>Patent / application number:</strong> not provided</p>
-            <p><strong>Status:</strong> not verified</p>
-            <p><strong>Filing, publication, and grant dates:</strong> not provided</p>
-            <p><strong>Inventors and my role:</strong> not provided</p>
-            <p><strong>Official patent-office record URL:</strong> not provided</p>
-            <div class="evidence-gallery" role="status">Patent documentation will be added soon.</div>
+          <article class="patent-card" aria-labelledby="asthra-title">
+            <div class="patent-card-header">
+              <div>
+                <h3 class="patent-card-title" id="asthra-title">ASTHRA XD</h3>
+                <p class="patent-card-subtitle">Monocular Depth Estimation &amp; Obstacle Detection for Autonomous Robots</p>
+              </div>
+              <span class="patent-status">Patent application published</span>
+            </div>
+
+            <p class="patent-summary">An AI-powered robotic perception system that combines monocular depth estimation, real-time object detection, and object tracking to enhance obstacle awareness and support autonomous robot navigation using a camera-based approach.</p>
+
+            <div class="patent-meta">
+              <div class="patent-meta-block">
+                <span class="patent-meta-label">Inventors</span>
+                <p>Dr. S. Saranya · T. Dhanushya · V. Dhivya</p>
+              </div>
+              <div class="patent-meta-block">
+                <span class="patent-meta-label">Application Number</span>
+                <p>202641106137</p>
+              </div>
+            </div>
+
+            <div class="patent-highlights" aria-label="Key highlights">
+              <div class="patent-highlight">Camera-Based Depth Estimation</div>
+              <div class="patent-highlight">Real-Time Obstacle Detection</div>
+              <div class="patent-highlight">Object Tracking</div>
+              <div class="patent-highlight">Edge AI and Robotic Integration</div>
+            </div>
+
+            <div class="patent-technologies">
+              <h4>Technology stack</h4>
+              <ul class="patent-tags" aria-label="Technologies">
+                <li>MiDaS</li>
+                <li>YOLOv11</li>
+                <li>DeepSORT</li>
+                <li>Kalman Filtering</li>
+                <li>ROS 2</li>
+                <li>NVIDIA Jetson Orin Nano</li>
+              </ul>
+            </div>
+
+            <button class="patent-expand-toggle" type="button" data-patent-toggle aria-controls="patent-expanded" aria-expanded="false">
+              <span>Explore Innovation</span>
+              <span class="patent-expand-arrow" aria-hidden="true">↓</span>
+            </button>
+            <div class="patent-expand-panel" id="patent-expanded" aria-hidden="true" inert>
+              <div class="patent-expand-inner">
+                <div class="patent-expanded-grid">
+                  <section class="patent-expanded-block">
+                    <h4>The challenge</h4>
+                    <p>Autonomous robots need to understand their surroundings and identify obstacles to support safer navigation. Conventional depth-sensing approaches may involve additional hardware and integration complexity.</p>
+                  </section>
+                  <section class="patent-expanded-block">
+                    <h4>The approach</h4>
+                    <p>ASTHRA XD combines monocular depth estimation with object detection and tracking to support real-time environmental perception using a camera-based approach. Its ROS 2-based architecture supports integration with robotic navigation components.</p>
+                  </section>
+                  <section class="patent-expanded-block patent-expanded-components">
+                    <h4>Core components</h4>
+                    <ul>
+                      <li><strong>Depth estimation:</strong> MiDaS-based monocular depth estimation.</li>
+                      <li><strong>Object detection:</strong> YOLOv11-based detection of relevant objects.</li>
+                      <li><strong>Object tracking:</strong> DeepSORT and Kalman filtering for tracking and motion analysis.</li>
+                      <li><strong>Robotic integration:</strong> ROS 2-based communication between system components.</li>
+                      <li><strong>Edge processing:</strong> Designed around NVIDIA Jetson Orin Nano.</li>
+                    </ul>
+                  </section>
+                  <section class="patent-expanded-block">
+                    <h4>Potential application areas</h4>
+                    <ul>
+                      <li>Autonomous mobile robots</li>
+                      <li>Warehouse automation</li>
+                      <li>Service robotics</li>
+                      <li>Robotic obstacle awareness and navigation</li>
+                    </ul>
+                  </section>
+                  <section class="patent-expanded-block patent-ip-note">
+                    <h4>Intellectual property</h4>
+                    <p>The official Indian Patent Journal lists application 202641106137 as published. This is a published patent application, not a granted patent, and does not imply independent scientific validation.</p>
+                  </section>
+                </div>
+              </div>
+            </div>
           </article>
-          <aside class="info-card">
-            <span class="document-label">What to add</span>
-            <h3>Keep the record precise</h3>
-            <p>Please supply the official patent-office record or certificate. The record will distinguish filed, published, pending, and granted status, and link only to a verified official source.</p>
-            <p>Until then, no title, status, date, inventor list, or record URL is implied.</p>
-          </aside>
         </div>
       </div>
     </section>
