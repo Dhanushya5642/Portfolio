@@ -1000,6 +1000,20 @@
 
   initializeDecorationEntrance();
 
+  const aboutFlow = document.querySelector("[data-about-flow]");
+  if (aboutFlow && !reducedMotion.matches) {
+    if ("IntersectionObserver" in window) {
+      const aboutFlowObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        aboutFlow.classList.add("is-animated");
+        observer.disconnect();
+      }, { threshold: 0.25 });
+      aboutFlowObserver.observe(aboutFlow);
+    } else {
+      aboutFlow.classList.add("is-animated");
+    }
+  }
+
   const carouselObserver = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
