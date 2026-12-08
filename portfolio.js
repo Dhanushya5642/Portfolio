@@ -1278,7 +1278,7 @@
   const toggle = document.getElementById("nav-toggle");
 
   if (nav && toggle) {
-    const mobile = window.matchMedia("(max-width: 920px)");
+    const mobile = window.matchMedia("(max-width: 1200px)");
 
     const syncNavigation = () => {
       toggle.hidden = !mobile.matches;

@@ -98,7 +98,7 @@ button {
   margin: 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 16px;
 }
 
 .brand {
@@ -107,7 +107,7 @@ button {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font-size: 0.91rem;
+  font-size: 1.06rem;
   font-weight: 750;
   letter-spacing: -0.035em;
   text-decoration: none;
@@ -115,13 +115,13 @@ button {
 
 .brand-mark {
   display: grid;
-  width: 35px;
-  height: 35px;
+  width: 38px;
+  height: 38px;
   place-items: center;
   border-radius: 10px;
   background: var(--blue-strong);
   color: var(--blue-ink);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: -0.06em;
 }
 
@@ -129,14 +129,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(9px, 1.2vw, 18px);
+  gap: clamp(8px, 0.85vw, 12px);
 }
 
 .primary-nav a {
   position: relative;
   padding: 8px 0;
   color: var(--muted);
-  font-size: 0.73rem;
+  font-size: 1rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
@@ -177,7 +177,7 @@ button {
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -2188,17 +2188,9 @@ html.portfolio-geometry-entering #home .geometry-dots {
   .header-inner {
     gap: 18px;
   }
-
-  .primary-nav {
-    gap: 10px;
-  }
-
-  .primary-nav a {
-    font-size: 0.68rem;
-  }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1200px) {
   .header-inner {
     position: relative;
     min-height: 68px;
@@ -2237,7 +2229,7 @@ html.portfolio-geometry-entering #home .geometry-dots {
   .primary-nav a {
     padding: 11px 2px;
     border-bottom: 1px solid var(--line);
-    font-size: 0.86rem;
+    font-size: 1rem;
   }
 
   .primary-nav a:last-child {
@@ -2323,7 +2315,7 @@ html.portfolio-geometry-entering #home .geometry-dots {
   }
 
   .brand {
-    font-size: 0.83rem;
+    font-size: 1.06rem;
   }
 
   .hero h1 {
@@ -2488,5 +2480,117 @@ html.portfolio-geometry-entering #home .geometry-dots {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+.certification-list {
+  display: grid;
+  gap: 8px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.certification-row {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(245, 247, 248, 0.62);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.certification-row:hover {
+  transform: translateY(-1px);
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.certification-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--blue-strong);
+}
+
+.certification-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.certification-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.certification-copy h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.certification-copy p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.certification-pending,
+.certification-action {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.certification-action {
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--blue-hover);
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.certification-action:hover {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .certification-row {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 13px;
+  }
+
+  .certification-copy {
+    flex-basis: calc(100% - 54px);
+  }
+
+  .certification-pending,
+  .certification-action {
+    margin-left: 50px;
+  }
+
+  .certification-copy h3 {
+    overflow-wrap: anywhere;
   }
 }
