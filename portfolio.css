@@ -2249,6 +2249,139 @@ html.portfolio-geometry-entering #home .geometry-dots {
   }
 }
 
+.coding-profiles-intro {
+  margin-bottom: 18px;
+}
+
+.coding-profiles-intro h2 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  letter-spacing: -0.05em;
+}
+
+.coding-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.coding-profile-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+}
+
+.coding-profile-card-head {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+
+.coding-profile-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: #f7fbfd;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.coding-profile-icon-skillrack { background: #426e87; }
+.coding-profile-icon-leetcode { background: #c77536; }
+.coding-profile-icon-codechef { background: #715340; }
+.coding-profile-icon-hackerrank { background: #3c8a68; }
+
+.coding-profile-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.coding-profile-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.coding-profile-card h3 a:hover,
+.coding-profile-card h3 a:focus-visible {
+  color: var(--blue-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.coding-profile-card-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.coding-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.coding-profile-stats div {
+  min-height: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(117, 145, 163, 0.22);
+  border-radius: 10px;
+  background: rgba(211, 225, 234, 0.38);
+}
+
+.coding-profile-stats dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.coding-profile-stats dd {
+  margin: 4px 0 0;
+  color: var(--blue-strong);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.coding-profile-link {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+.coding-profiles-section {
+  padding: clamp(44px, 5vw, 64px) 0;
+}
+
+@media (max-width: 720px) {
+  .coding-profiles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coding-profile-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .coding-profile-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 .timeline {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
