@@ -174,6 +174,24 @@
     }
   ];
 
+  const pesticideSprinklingImages = [
+    {
+      src: "Images/Pesticide_01.png",
+      alt: "3D model of the pesticide-sprinkling drone platform.",
+      caption: "Pesticide-sprinkling drone model."
+    },
+    {
+      src: "Images/Pesticide_02.png",
+      alt: "System concept diagram showing a pesticide tank, NVIDIA Jetson Orin Nano, camera, and adjustable nozzle on a drone.",
+      caption: "Proposed drone hardware and spraying-system concept."
+    },
+    {
+      src: "Images/Pesticide_03.png",
+      alt: "Illustration of drone navigation levels over an agricultural field.",
+      caption: "Navigation-level concept for agricultural spraying."
+    }
+  ];
+
   const projects = [
     {
       id: "spectral-x",
@@ -550,6 +568,55 @@
       }
     },
     {
+      id: "intelligent-pesticide-sprinkling",
+      title: "Intelligent Pesticide Sprinkling System",
+      category: "Precision agriculture · Edge AI · Sensor fusion",
+      shortDescription: "A proposed AI-powered precision-agriculture system for assessing plant conditions and selectively controlling pesticide application.",
+      status: "Proposed system — implementation and field validation not claimed",
+      overviewImages: pesticideSprinklingImages,
+      details: {
+        abstract: "The Intelligent Pesticide Sprinkling System is an AI-powered precision agriculture solution designed to identify plant infection levels and apply pesticides selectively. The system uses camera-based crop analysis powered by artificial intelligence on an edge-computing device, combined with infrared, temperature, and humidity sensor data. Bayesian sensor fusion is used to improve the reliability of plant-condition assessment. Based on the estimated infection severity, the system controls the spraying mechanism using pulse-width modulation (PWM), enabling no-spray, low, medium, or high pesticide application levels. By targeting plants according to their health conditions, the proposed system aims to reduce unnecessary pesticide consumption, minimize manual crop inspection, and support more sustainable farming practices.",
+        role: "Not supplied",
+        teamSize: null,
+        problem: "Enable pesticide application that responds to estimated plant-condition severity rather than applying a uniform treatment across crops.",
+        methodology: "Camera-based crop analysis and infrared, temperature, and humidity sensing are intended to inform Bayesian sensor fusion. The estimated infection severity is then intended to select no-spray, low, medium, or high PWM-controlled pesticide application.",
+        technologyStackHeading: "Technical Highlights",
+        technologyStack: {
+          "Plant-condition assessment": [
+            "AI-based plant-condition assessment",
+            "Camera-based crop analysis",
+            "Infrared, temperature, and humidity sensing",
+            "Bayesian sensor fusion"
+          ],
+          "Edge control": [
+            "NVIDIA Jetson Orin Nano",
+            "Infection-severity-based spraying control",
+            "Pulse-width modulation (PWM)"
+          ]
+        },
+        architecture: "Camera and sensor inputs → AI-based plant-condition assessment with Bayesian sensor fusion → estimated infection severity → PWM-controlled no-spray, low, medium, or high pesticide application.",
+        outcomes: [],
+        limitations: [
+          "The supplied submission describes a proposed system; it does not establish that all features have been implemented or field-validated.",
+          "No performance metrics, pesticide-savings percentages, detection accuracy, or field-test results are presented."
+        ],
+        narrativeSections: [
+          {
+            heading: "Project Overview",
+            paragraphs: [
+              "This proposed precision-agriculture system combines camera-based crop analysis on an edge-computing device with infrared, temperature, and humidity sensing to estimate plant infection severity.",
+              "The estimate is intended to guide selective pesticide application through PWM-controlled spraying levels, with the aim of reducing unnecessary pesticide use and manual crop inspection."
+            ]
+          }
+        ],
+        competitionTimeline: [],
+        achievements: [],
+        evidenceHeading: "Project Images",
+        evidence: pesticideSprinklingImages,
+        links: {}
+      }
+    },
+    {
       id: "plant-disease",
       title: "Plant Disease Detection",
       category: "AI & infrared analysis",
@@ -594,8 +661,7 @@
     { projectId: "flynova-resq" },
     { projectId: "spectral-x" },
     { projectId: "bodega" },
-    // Replace this reserved slot with the new project's ID when its data is ready.
-    { reserved: true },
+    { projectId: "intelligent-pesticide-sprinkling" },
     { projectId: "plant-disease" }
   ];
   const projectsById = new Map(projects.map((project) => [project.id, project]));
