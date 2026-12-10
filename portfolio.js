@@ -1078,7 +1078,12 @@
     const lowPowerDevice = typeof navigator.hardwareConcurrency === "number"
       && navigator.hardwareConcurrency <= 2;
     const particles = [];
-    const pointer = { x: 0, y: 0, active: false };
+    const trail = [];
+    const ripples = [];
+    const pointer = {
+      x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, vy: 0,
+      speed: 0, active: false, lastMove: 0
+    };
     let width = 0;
     let height = 0;
     let frameId = null;
@@ -1086,17 +1091,19 @@
     let lastTime = 0;
 
     const createParticles = () => {
-      const density = finePointer.matches && !lowPowerDevice ? 26000 : 39000;
-      const count = Math.max(14, Math.min(finePointer.matches ? 42 : 26, Math.round((width * height) / density)));
+      const density = finePointer.matches && !lowPowerDevice ? 18000 : 32000;
+      const count = Math.max(18, Math.min(finePointer.matches ? 64 : 32, Math.round((width * height) / density)));
       particles.length = 0;
       for (let index = 0; index < count; index += 1) {
-        const speed = prefersReducedMotion.matches ? 0 : 0.14 + Math.random() * 0.2;
+        const x = Math.random() * width;
+        const y = Math.random() * height;
         particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * speed,
-          vy: (Math.random() - 0.5) * speed,
-          radius: 1 + Math.random() * 0.75
+          x, y, homeX: x, homeY: y,
+          vx: 0, vy: 0,
+          radius: 1 + Math.random() * 1.15,
+          depth: 0.55 + Math.random() * 0.75,
+          phase: Math.random() * Math.PI * 2,
+          drift: 0.16 + Math.random() * 0.32
         });
       }
     };
@@ -1116,8 +1123,28 @@
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      const linkDistance = finePointer.matches ? 138 : 112;
-      const pointerDistance = 156;
+      const linkDistance = finePointer.matches ? 156 : 122;
+      const pointerDistance = 190;
+
+      ripples.forEach((ripple) => {
+        const opacity = Math.max(0, ripple.life / ripple.maxLife) * 0.3;
+        context.beginPath();
+        context.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+        context.strokeStyle = `rgba(196, 221, 245, ${opacity})`;
+        context.lineWidth = 0.75;
+        context.stroke();
+      });
+
+      if (pointer.active) {
+        const gradient = context.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, pointerDistance);
+        gradient.addColorStop(0, "rgba(196, 221, 245, 0.13)");
+        gradient.addColorStop(0.45, "rgba(113, 155, 204, 0.045)");
+        gradient.addColorStop(1, "rgba(113, 155, 204, 0)");
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.arc(pointer.x, pointer.y, pointerDistance, 0, Math.PI * 2);
+        context.fill();
+      }
 
       for (let firstIndex = 0; firstIndex < particles.length; firstIndex += 1) {
         const first = particles[firstIndex];
@@ -1128,16 +1155,19 @@
           const distance = Math.hypot(xDistance, yDistance);
           if (distance >= linkDistance) continue;
 
-          const nearPointer = pointer.active && (
-            Math.hypot(first.x - pointer.x, first.y - pointer.y) < pointerDistance
-            || Math.hypot(second.x - pointer.x, second.y - pointer.y) < pointerDistance
-          );
-          const opacity = (1 - distance / linkDistance) * (nearPointer ? 0.34 : 0.13);
+          const firstPointerDistance = pointer.active ? Math.hypot(first.x - pointer.x, first.y - pointer.y) : pointerDistance;
+          const secondPointerDistance = pointer.active ? Math.hypot(second.x - pointer.x, second.y - pointer.y) : pointerDistance;
+          const proximity = pointer.active
+            ? Math.max(0, 1 - Math.min(firstPointerDistance, secondPointerDistance) / pointerDistance)
+            : 0;
+          const opacity = (1 - distance / linkDistance) * (0.18 + proximity * 0.52);
           context.beginPath();
           context.moveTo(first.x, first.y);
           context.lineTo(second.x, second.y);
-          context.strokeStyle = `rgba(83, 110, 137, ${opacity})`;
-          context.lineWidth = nearPointer ? 0.85 : 0.55;
+          context.strokeStyle = proximity > 0.16
+            ? `rgba(196, 221, 245, ${opacity})`
+            : `rgba(145, 182, 213, ${opacity})`;
+          context.lineWidth = 0.7 + proximity * 0.65;
           context.stroke();
         }
       }
@@ -1146,48 +1176,85 @@
         const distanceToPointer = pointer.active
           ? Math.hypot(particle.x - pointer.x, particle.y - pointer.y)
           : Infinity;
-        const nearPointer = distanceToPointer < pointerDistance;
+        const proximity = Math.max(0, 1 - distanceToPointer / pointerDistance);
         context.beginPath();
-        context.arc(particle.x, particle.y, particle.radius + (nearPointer ? 0.45 : 0), 0, Math.PI * 2);
-        context.fillStyle = nearPointer ? "rgba(65, 89, 111, 0.72)" : "rgba(120, 151, 181, 0.46)";
-        if (nearPointer) {
-          context.shadowBlur = 8;
-          context.shadowColor = "rgba(83, 110, 137, 0.32)";
+        context.arc(particle.x, particle.y, particle.radius + proximity * 1.1, 0, Math.PI * 2);
+        context.fillStyle = proximity > 0.08
+          ? `rgba(224, 238, 255, ${0.62 + proximity * 0.33})`
+          : `rgba(145, 182, 213, ${0.46 + particle.depth * 0.18})`;
+        if (proximity > 0.08) {
+          context.shadowBlur = 8 + proximity * 8;
+          context.shadowColor = "rgba(113, 155, 204, 0.75)";
         }
         context.fill();
         context.shadowBlur = 0;
       });
+
+      trail.forEach((point) => {
+        const opacity = Math.max(0, point.life / point.maxLife) * 0.23;
+        context.beginPath();
+        context.arc(point.x, point.y, 1.5 + opacity * 7, 0, Math.PI * 2);
+        context.fillStyle = `rgba(196, 221, 245, ${opacity})`;
+        context.fill();
+      });
     };
 
-    const update = (elapsed) => {
+    const update = (elapsed, time) => {
       const movement = Math.min(elapsed, 32) / 16.67;
+      const interactionRadius = 190;
+      pointer.x += (pointer.targetX - pointer.x) * 0.26;
+      pointer.y += (pointer.targetY - pointer.y) * 0.26;
+      pointer.speed *= 0.9;
+
+      for (let index = ripples.length - 1; index >= 0; index -= 1) {
+        const ripple = ripples[index];
+        ripple.radius += 3.2 * movement;
+        ripple.life -= elapsed;
+        if (ripple.life <= 0) ripples.splice(index, 1);
+      }
+      for (let index = trail.length - 1; index >= 0; index -= 1) {
+        trail[index].life -= elapsed;
+        if (trail[index].life <= 0) trail.splice(index, 1);
+      }
+
       particles.forEach((particle) => {
-        if (pointer.active && finePointer.matches) {
+        const driftX = Math.sin(time * 0.00042 * particle.drift + particle.phase) * 15 * particle.depth;
+        const driftY = Math.cos(time * 0.00036 * particle.drift + particle.phase) * 12 * particle.depth;
+        particle.vx += ((particle.homeX + driftX) - particle.x) * 0.0018 * movement;
+        particle.vy += ((particle.homeY + driftY) - particle.y) * 0.0018 * movement;
+
+        if (pointer.active) {
           const xDistance = pointer.x - particle.x;
           const yDistance = pointer.y - particle.y;
           const distance = Math.hypot(xDistance, yDistance);
-          if (distance > 0 && distance < 156) {
-            const influence = (1 - distance / 156) * 0.017;
-            particle.vx += (xDistance / distance) * influence;
-            particle.vy += (yDistance / distance) * influence;
+          if (distance > 0 && distance < interactionRadius) {
+            const proximity = 1 - distance / interactionRadius;
+            const directionX = xDistance / distance;
+            const directionY = yDistance / distance;
+            const energy = Math.min(pointer.speed / 18, 2.2);
+            const attraction = proximity * proximity * (0.075 + energy * 0.055);
+            const repulsion = distance < 50 ? (1 - distance / 50) * 0.13 : 0;
+            particle.vx += directionX * (attraction - repulsion) * movement;
+            particle.vy += directionY * (attraction - repulsion) * movement;
+            particle.vx += pointer.vx * proximity * (0.009 + energy * 0.008) * movement;
+            particle.vy += pointer.vy * proximity * (0.009 + energy * 0.008) * movement;
+            particle.vx += -directionY * pointer.speed * proximity * 0.00075 * movement;
+            particle.vy += directionX * pointer.speed * proximity * 0.00075 * movement;
           }
         }
 
         particle.x += particle.vx * movement;
         particle.y += particle.vy * movement;
-        particle.vx *= 0.992;
-        particle.vy *= 0.992;
-
-        if (particle.x < -8 || particle.x > width + 8) particle.vx *= -1;
-        if (particle.y < -8 || particle.y > height + 8) particle.vy *= -1;
-        particle.x = Math.max(-8, Math.min(width + 8, particle.x));
-        particle.y = Math.max(-8, Math.min(height + 8, particle.y));
+        particle.vx *= 0.91;
+        particle.vy *= 0.91;
+        particle.x = Math.max(-28, Math.min(width + 28, particle.x));
+        particle.y = Math.max(-28, Math.min(height + 28, particle.y));
       });
     };
 
     const animate = (time) => {
       if (document.hidden) return;
-      update(lastTime ? time - lastTime : 16.67);
+      update(lastTime ? time - lastTime : 16.67, time);
       draw();
       lastTime = time;
       if (!prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
@@ -1200,14 +1267,41 @@
       if (!document.hidden && !prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
     };
 
-    hero.addEventListener("pointermove", (event) => {
-      if (!finePointer.matches) return;
+    const movePointer = (clientX, clientY) => {
       const bounds = hero.getBoundingClientRect();
-      pointer.x = event.clientX - bounds.left;
-      pointer.y = event.clientY - bounds.top;
+      const nextX = clientX - bounds.left;
+      const nextY = clientY - bounds.top;
+      const now = performance.now();
+      const interval = Math.max(8, now - pointer.lastMove || 16);
+      pointer.vx = ((nextX - pointer.targetX) / interval) * 16.67;
+      pointer.vy = ((nextY - pointer.targetY) / interval) * 16.67;
+      pointer.speed = Math.min(42, Math.hypot(pointer.vx, pointer.vy));
+      pointer.targetX = nextX;
+      pointer.targetY = nextY;
+      if (!pointer.active) { pointer.x = nextX; pointer.y = nextY; }
       pointer.active = true;
+      pointer.lastMove = now;
+      trail.push({ x: nextX, y: nextY, life: 360, maxLife: 360 });
+      if (trail.length > 10) trail.shift();
+      if (pointer.speed > 14 && now - (ripples.lastTime || 0) > 150) {
+        ripples.push({ x: nextX, y: nextY, radius: 8, life: 520, maxLife: 520 });
+        ripples.lastTime = now;
+      }
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      if (finePointer.matches) movePointer(event.clientX, event.clientY);
     }, { passive: true });
     hero.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
+    hero.addEventListener("touchstart", (event) => {
+      const touch = event.touches[0];
+      if (touch) movePointer(touch.clientX, touch.clientY);
+    }, { passive: true });
+    hero.addEventListener("touchmove", (event) => {
+      const touch = event.touches[0];
+      if (touch) movePointer(touch.clientX, touch.clientY);
+    }, { passive: true });
+    hero.addEventListener("touchend", () => { pointer.active = false; }, { passive: true });
     window.addEventListener("resize", () => {
       if (resizeFrameId !== null) return;
       resizeFrameId = window.requestAnimationFrame(() => {
