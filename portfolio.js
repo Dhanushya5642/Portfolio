@@ -1932,15 +1932,30 @@
 
   const nav = document.getElementById("primary-nav");
   const toggle = document.getElementById("nav-toggle");
+  const moreNav = document.querySelector(".nav-more");
+  const moreToggle = document.getElementById("nav-more-toggle");
 
   if (nav && toggle) {
     const mobile = window.matchMedia("(max-width: 1200px)");
+
+    const closeMoreNavigation = () => {
+      if (!moreNav || !moreToggle) return;
+      moreNav.classList.remove("is-open");
+      moreToggle.setAttribute("aria-expanded", "false");
+    };
+
+    const setMoreNavigation = (expanded) => {
+      if (!moreNav || !moreToggle) return;
+      moreNav.classList.toggle("is-open", expanded);
+      moreToggle.setAttribute("aria-expanded", String(expanded));
+    };
 
     const syncNavigation = () => {
       toggle.hidden = !mobile.matches;
       if (!mobile.matches) {
         nav.hidden = false;
         toggle.setAttribute("aria-expanded", "false");
+        closeMoreNavigation();
       } else {
         nav.hidden = toggle.getAttribute("aria-expanded") !== "true";
       }
@@ -1955,6 +1970,7 @@
 
     nav.addEventListener("click", (event) => {
       if (event.target instanceof HTMLAnchorElement && mobile.matches) {
+        closeMoreNavigation();
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open navigation menu");
         nav.hidden = true;
@@ -1962,13 +1978,28 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobile.matches && !nav.hidden) {
+      if (event.key === "Escape" && moreNav && moreNav.classList.contains("is-open")) {
+        closeMoreNavigation();
+        moreToggle.focus();
+      } else if (event.key === "Escape" && mobile.matches && !nav.hidden) {
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open navigation menu");
         nav.hidden = true;
         toggle.focus();
       }
     });
+
+    if (moreNav && moreToggle) {
+      moreToggle.addEventListener("click", () => {
+        setMoreNavigation(moreToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      moreNav.addEventListener("focusout", () => {
+        window.setTimeout(() => {
+          if (!moreNav.contains(document.activeElement)) closeMoreNavigation();
+        }, 0);
+      });
+    }
 
     mobile.addEventListener("change", syncNavigation);
     syncNavigation();
