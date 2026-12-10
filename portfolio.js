@@ -1065,6 +1065,173 @@
 
   initializeDecorationEntrance();
 
+  const initializeNeuralNetwork = () => {
+    const hero = document.getElementById("home");
+    const canvas = hero && hero.querySelector(".neural-network-canvas");
+    if (!hero || !(canvas instanceof HTMLCanvasElement)) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(pointer: fine)");
+    const lowPowerDevice = typeof navigator.hardwareConcurrency === "number"
+      && navigator.hardwareConcurrency <= 2;
+    const particles = [];
+    const pointer = { x: 0, y: 0, active: false };
+    let width = 0;
+    let height = 0;
+    let frameId = null;
+    let resizeFrameId = null;
+    let lastTime = 0;
+
+    const createParticles = () => {
+      const density = finePointer.matches && !lowPowerDevice ? 26000 : 39000;
+      const count = Math.max(14, Math.min(finePointer.matches ? 42 : 26, Math.round((width * height) / density)));
+      particles.length = 0;
+      for (let index = 0; index < count; index += 1) {
+        const speed = prefersReducedMotion.matches ? 0 : 0.14 + Math.random() * 0.2;
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * speed,
+          vy: (Math.random() - 0.5) * speed,
+          radius: 1 + Math.random() * 0.75
+        });
+      }
+    };
+
+    const resize = () => {
+      const bounds = hero.getBoundingClientRect();
+      const nextWidth = Math.max(1, Math.round(bounds.width));
+      const nextHeight = Math.max(1, Math.round(bounds.height));
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = nextWidth;
+      height = nextHeight;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      createParticles();
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      const linkDistance = finePointer.matches ? 138 : 112;
+      const pointerDistance = 156;
+
+      for (let firstIndex = 0; firstIndex < particles.length; firstIndex += 1) {
+        const first = particles[firstIndex];
+        for (let secondIndex = firstIndex + 1; secondIndex < particles.length; secondIndex += 1) {
+          const second = particles[secondIndex];
+          const xDistance = first.x - second.x;
+          const yDistance = first.y - second.y;
+          const distance = Math.hypot(xDistance, yDistance);
+          if (distance >= linkDistance) continue;
+
+          const nearPointer = pointer.active && (
+            Math.hypot(first.x - pointer.x, first.y - pointer.y) < pointerDistance
+            || Math.hypot(second.x - pointer.x, second.y - pointer.y) < pointerDistance
+          );
+          const opacity = (1 - distance / linkDistance) * (nearPointer ? 0.34 : 0.13);
+          context.beginPath();
+          context.moveTo(first.x, first.y);
+          context.lineTo(second.x, second.y);
+          context.strokeStyle = `rgba(83, 110, 137, ${opacity})`;
+          context.lineWidth = nearPointer ? 0.85 : 0.55;
+          context.stroke();
+        }
+      }
+
+      particles.forEach((particle) => {
+        const distanceToPointer = pointer.active
+          ? Math.hypot(particle.x - pointer.x, particle.y - pointer.y)
+          : Infinity;
+        const nearPointer = distanceToPointer < pointerDistance;
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius + (nearPointer ? 0.45 : 0), 0, Math.PI * 2);
+        context.fillStyle = nearPointer ? "rgba(65, 89, 111, 0.72)" : "rgba(120, 151, 181, 0.46)";
+        if (nearPointer) {
+          context.shadowBlur = 8;
+          context.shadowColor = "rgba(83, 110, 137, 0.32)";
+        }
+        context.fill();
+        context.shadowBlur = 0;
+      });
+    };
+
+    const update = (elapsed) => {
+      const movement = Math.min(elapsed, 32) / 16.67;
+      particles.forEach((particle) => {
+        if (pointer.active && finePointer.matches) {
+          const xDistance = pointer.x - particle.x;
+          const yDistance = pointer.y - particle.y;
+          const distance = Math.hypot(xDistance, yDistance);
+          if (distance > 0 && distance < 156) {
+            const influence = (1 - distance / 156) * 0.017;
+            particle.vx += (xDistance / distance) * influence;
+            particle.vy += (yDistance / distance) * influence;
+          }
+        }
+
+        particle.x += particle.vx * movement;
+        particle.y += particle.vy * movement;
+        particle.vx *= 0.992;
+        particle.vy *= 0.992;
+
+        if (particle.x < -8 || particle.x > width + 8) particle.vx *= -1;
+        if (particle.y < -8 || particle.y > height + 8) particle.vy *= -1;
+        particle.x = Math.max(-8, Math.min(width + 8, particle.x));
+        particle.y = Math.max(-8, Math.min(height + 8, particle.y));
+      });
+    };
+
+    const animate = (time) => {
+      if (document.hidden) return;
+      update(lastTime ? time - lastTime : 16.67);
+      draw();
+      lastTime = time;
+      if (!prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+    };
+
+    const restart = () => {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      lastTime = 0;
+      draw();
+      if (!document.hidden && !prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      if (!finePointer.matches) return;
+      const bounds = hero.getBoundingClientRect();
+      pointer.x = event.clientX - bounds.left;
+      pointer.y = event.clientY - bounds.top;
+      pointer.active = true;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
+    window.addEventListener("resize", () => {
+      if (resizeFrameId !== null) return;
+      resizeFrameId = window.requestAnimationFrame(() => {
+        resizeFrameId = null;
+        resize();
+        restart();
+      });
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (frameId !== null) window.cancelAnimationFrame(frameId);
+        frameId = null;
+      } else {
+        restart();
+      }
+    });
+    prefersReducedMotion.addEventListener("change", restart);
+
+    resize();
+    restart();
+  };
+
+  initializeNeuralNetwork();
+
   const aboutFlow = document.querySelector("[data-about-flow]");
   if (aboutFlow && !reducedMotion.matches) {
     if ("IntersectionObserver" in window) {
