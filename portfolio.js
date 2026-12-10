@@ -1048,6 +1048,215 @@
 
   initializeProjectWireframes();
 
+  const initializeSectionNeuralDetails = () => {
+    const detailConfig = [
+      { id: "about", intensity: 0.28, density: 34000 },
+      { id: "projects", intensity: 0.22, density: 42000 },
+      { id: "research", intensity: 0.15, density: 48000 },
+      { id: "patent", intensity: 0.13, density: 50000 },
+      { id: "achievements", intensity: 0.14, density: 46000 },
+      { id: "certifications", intensity: 0.12, density: 50000 },
+      { id: "skills", intensity: 0.18, density: 44000 },
+      { id: "resume", intensity: 0.14, density: 48000 },
+      { id: "contact", intensity: 0.2, density: 38000 }
+    ];
+    const details = [];
+    const pointer = { x: 0, y: 0, vx: 0, vy: 0, speed: 0, lastTime: 0 };
+    const debugState = {
+      pointerEvents: 0,
+      sections: {}
+    };
+    if (new URLSearchParams(window.location.search).has("neural-debug")) {
+      window.__portfolioSectionNeuralDebug = debugState;
+    }
+    const finePointer = window.matchMedia("(pointer: fine)");
+    let frameId = null;
+    let lastTime = 0;
+
+    detailConfig.forEach((config) => {
+      const section = document.getElementById(config.id);
+      if (!section) return;
+      const canvas = document.createElement("canvas");
+      canvas.className = "section-neural-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      section.classList.add("has-neural-detail");
+      section.prepend(canvas);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      details.push({ section, canvas, context, config, nodes: [], width: 0, height: 0, visible: false, frames: 0, links: 0, displacement: 0 });
+      debugState.sections[config.id] = { initialized: true, width: 0, height: 0, nodes: 0, links: 0, frames: 0, displacement: 0, visible: false };
+    });
+
+    if (details.length === 0) return;
+
+    const resizeDetail = (detail) => {
+      const bounds = detail.section.getBoundingClientRect();
+      const width = Math.max(1, Math.round(bounds.width));
+      const height = Math.max(1, Math.round(bounds.height));
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      if (width === detail.width && height === detail.height) return;
+      detail.width = width;
+      detail.height = height;
+      detail.canvas.width = Math.round(width * ratio);
+      detail.canvas.height = Math.round(height * ratio);
+      detail.context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.max(16, Math.min(30, Math.round((width * height) / detail.config.density)));
+      detail.nodes = Array.from({ length: count }, () => {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        return { x, y, homeX: x, homeY: y, vx: 0, vy: 0, phase: Math.random() * Math.PI * 2, radius: 0.7 + Math.random() * 0.7 };
+      });
+      Object.assign(debugState.sections[detail.config.id], { width, height, nodes: count });
+    };
+
+    const drawDetail = (detail, time, elapsed) => {
+      resizeDetail(detail);
+      const { context, nodes, width, height, config, section } = detail;
+      const bounds = section.getBoundingClientRect();
+      const localX = pointer.x - bounds.left;
+      const localY = pointer.y - bounds.top;
+      const pointerInside = finePointer.matches && localX >= 0 && localX <= width && localY >= 0 && localY <= height;
+      const movement = Math.min(elapsed, 32) / 16.67;
+      const radius = 145 + config.intensity * 90;
+      let maxDisplacement = 0;
+
+      context.clearRect(0, 0, width, height);
+      nodes.forEach((node) => {
+        const ambientX = Math.sin(time * 0.00025 + node.phase) * 4;
+        const ambientY = Math.cos(time * 0.00021 + node.phase) * 3;
+        node.vx += ((node.homeX + ambientX) - node.x) * 0.007 * movement;
+        node.vy += ((node.homeY + ambientY) - node.y) * 0.007 * movement;
+        if (pointerInside) {
+          const dx = localX - node.x;
+          const dy = localY - node.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance > 0 && distance < radius) {
+            const proximity = Math.pow(1 - distance / radius, 1.7) * config.intensity;
+            const directionX = dx / distance;
+            const directionY = dy / distance;
+            const flow = Math.min(pointer.speed / 18, 1.5);
+            node.vx += directionX * proximity * (0.18 + flow * 0.1) * movement;
+            node.vy += directionY * proximity * (0.18 + flow * 0.1) * movement;
+            node.vx += pointer.vx * proximity * 0.012 * movement;
+            node.vy += pointer.vy * proximity * 0.012 * movement;
+          }
+        }
+        node.x += node.vx * movement;
+        node.y += node.vy * movement;
+        node.vx *= 0.84;
+        node.vy *= 0.84;
+        maxDisplacement = Math.max(maxDisplacement, Math.hypot(node.x - node.homeX, node.y - node.homeY));
+      });
+
+      const linkDistance = 170 + config.intensity * 70;
+      let links = 0;
+      for (let first = 0; first < nodes.length; first += 1) {
+        for (let second = first + 1; second < nodes.length; second += 1) {
+          const a = nodes[first];
+          const b = nodes[second];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance >= linkDistance) continue;
+          links += 1;
+          const nearPointer = pointerInside
+            ? Math.max(0, 1 - Math.min(Math.hypot(a.x - localX, a.y - localY), Math.hypot(b.x - localX, b.y - localY)) / radius)
+            : 0;
+          context.beginPath();
+          context.moveTo(a.x, a.y);
+          context.lineTo(b.x, b.y);
+          context.strokeStyle = `rgba(83, 110, 137, ${(1 - distance / linkDistance) * (0.28 + nearPointer * 0.32)})`;
+          context.lineWidth = 0.7 + nearPointer * 0.4;
+          context.stroke();
+        }
+      }
+
+      nodes.forEach((node) => {
+        const nearPointer = pointerInside ? Math.max(0, 1 - Math.hypot(node.x - localX, node.y - localY) / radius) : 0;
+        context.beginPath();
+        context.arc(node.x, node.y, node.radius + 0.35 + nearPointer * 0.65, 0, Math.PI * 2);
+        context.fillStyle = nearPointer > 0.1
+          ? `rgba(120, 151, 181, ${0.45 + nearPointer * 0.28})`
+          : "rgba(83, 110, 137, 0.46)";
+        context.fill();
+      });
+      detail.links = links;
+      detail.displacement = maxDisplacement;
+      detail.frames += 1;
+      Object.assign(debugState.sections[config.id], {
+        links,
+        frames: detail.frames,
+        displacement: maxDisplacement,
+        visible: detail.visible
+      });
+    };
+
+    const animate = (time) => {
+      if (document.hidden) {
+        frameId = null;
+        return;
+      }
+      const elapsed = lastTime ? time - lastTime : 16.67;
+      details.forEach((detail) => {
+        if (detail.visible) drawDetail(detail, time, elapsed);
+      });
+      pointer.speed *= 0.88;
+      lastTime = time;
+      if (!reducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+    };
+
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.__neuralDetail.visible = entry.isIntersecting;
+          debugState.sections[entry.target.id].visible = entry.isIntersecting;
+        });
+      }, { rootMargin: "120px 0px" })
+      : null;
+    details.forEach((detail) => {
+      detail.section.__neuralDetail = detail;
+      if (observer) observer.observe(detail.section);
+      else detail.visible = true;
+      resizeDetail(detail);
+    });
+
+    window.addEventListener("pointermove", (event) => {
+      if (!finePointer.matches || event.pointerType === "touch") return;
+      const now = performance.now();
+      const interval = Math.max(8, now - pointer.lastTime || 16);
+      pointer.vx = ((event.clientX - pointer.x) / interval) * 16.67;
+      pointer.vy = ((event.clientY - pointer.y) / interval) * 16.67;
+      pointer.speed = Math.min(32, Math.hypot(pointer.vx, pointer.vy));
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.lastTime = now;
+      debugState.pointerEvents += 1;
+    }, { passive: true });
+    window.addEventListener("resize", () => details.forEach(resizeDetail), { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+        frameId = null;
+      } else if (!document.hidden && !reducedMotion.matches && frameId === null) {
+        lastTime = 0;
+        frameId = window.requestAnimationFrame(animate);
+      }
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches && frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+      if (!reducedMotion.matches) {
+        lastTime = 0;
+        frameId = window.requestAnimationFrame(animate);
+      }
+    });
+
+    details.forEach((detail) => drawDetail(detail, performance.now(), 16.67));
+    if (!reducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+  };
+
+  initializeSectionNeuralDetails();
+
   const initializeDecorationEntrance = () => {
     if (decorationEntranceInitialized) return;
     decorationEntranceInitialized = true;
@@ -1154,13 +1363,22 @@
     const paintDebug = (time) => {
       if (!debug.panel || time - debug.lastPaint < 120) return;
       debug.lastPaint = time;
+      const sectionDebug = window.__portfolioSectionNeuralDebug;
+      const visibleSections = sectionDebug
+        ? Object.entries(sectionDebug.sections)
+          .filter(([, state]) => state.visible)
+          .slice(0, 2)
+          .map(([id, state]) => `${id}: ${state.nodes} nodes / ${state.links} links / ${state.displacement.toFixed(1)}px`)
+        : [];
       debug.panel.textContent = [
         "Neural diagnostic (remove ?neural-debug=1 to hide)",
         `pointer events: ${debug.events} | frames: ${debug.frames}`,
         `cursor speed: ${pointer.speed.toFixed(1)} | influence: ${pointer.influence.toFixed(2)}`,
         `node displacement: ${debug.maxDisplacement.toFixed(1)}px | live links: ${debug.links}`,
+        sectionDebug ? `section pointer events: ${sectionDebug.pointerEvents}` : "",
+        ...visibleSections,
         `reduced motion: ${prefersReducedMotion.matches ? "on (static fallback)" : "off"}`
-      ].join("\n");
+      ].filter(Boolean).join("\n");
     };
 
     const createParticles = () => {
