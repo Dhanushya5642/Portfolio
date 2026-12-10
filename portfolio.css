@@ -334,13 +334,6 @@ button {
   color: var(--blue-strong);
 }
 
-.eyebrow::before {
-  width: 24px;
-  height: 1px;
-  background: var(--blue);
-  content: "";
-}
-
 .hero h1 {
   max-width: 780px;
   margin: 0;

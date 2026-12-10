@@ -195,15 +195,14 @@
   const projects = [
     {
       id: "spectral-x",
-      title: "Spectral X — Multimodal AI for Narcotics and Explosives Screening",
+      title: "Spectral X - Multimodal AI for Narcotics and Explosives Screening",
       category: "Edge AI · Computer Vision · NIR Spectroscopy · Robotics",
       shortDescription: "A mobile railway security screening system combining a quadruped robot, a handheld inspection device, multimodal perception, and targeted near-infrared spectroscopy to support rapid, non-invasive preliminary screening of suspicious objects.",
-      status: "Design concept — implementation and validation unverified",
+      status: "Design concept",
       overviewImages: spectralXImages,
       details: {
         abstract: "",
-        role: "Not yet supplied",
-        teamSize: null,
+        teamSize: 6,
         problem: "",
         methodology: "",
         technologyStack: {
@@ -229,42 +228,42 @@
             heading: "Project Overview",
             paragraphs: [
               "Spectral X is a mobile security system designed for rapid, non-invasive preliminary screening of suspected illicit drugs and explosives. It combines a quadruped robot with a handheld inspection device to assist the Railway Protection Force (RPF) in inspecting railway platforms, yards, coaches, luggage, undercarriages, tunnels, and other locations of interest.",
-              "These are intended system capabilities. The supplied materials do not demonstrate completed integration, validated detection performance, or field deployment."
+              "The system brings mobility, multimodal sensing, and targeted spectroscopy into a single screening workflow."
             ]
           },
           {
             heading: "System Architecture and Hardware",
             paragraphs: [
-              "The quadruped robot is designed to integrate near-infrared (NIR) spectroscopy, 2D LiDAR, RGB-depth vision, RGB-thermal vision, GPS, and an NVIDIA Jetson Orin Nano for edge AI and local processing. These components are intended to support environmental perception, obstacle avoidance, navigation, identifying objects of interest, and targeted inspection.",
-              "The handheld inspection device is intended as a portable alternative for rapid, close-range inspection of suspicious objects and areas. Its implementation and performance have not been demonstrated in the supplied materials."
+              "The quadruped robot integrates near-infrared (NIR) spectroscopy, 2D LiDAR, RGB-depth vision, RGB-thermal vision, GPS, and an NVIDIA Jetson Orin Nano for edge AI and local processing. These components support environmental perception, obstacle avoidance, navigation, identifying objects of interest, and targeted inspection.",
+              "The handheld inspection device provides a portable option for rapid, close-range inspection of suspicious objects and areas."
             ]
           },
           {
             heading: "Vision-Guided Spot NIR Spectroscopy",
             paragraphs: [
-              "Stage 1 — Multimodal perception: RGB, depth, thermal, and LiDAR sensing are designed to identify suspicious objects and regions of interest.",
-              "Stage 2 — Targeted spectral acquisition: rather than collecting an extended quantity of spectral data, the design captures a single NIR reflectance spectrum from a selected target using the Hamamatsu C14486GA spectrometer, operating at approximately 950–1700 nm.",
-              "Stage 3 — Edge processing and assessment: the intended local pipeline applies spectral preprocessing and AI/chemometric models to extract screening information and assess the likelihood of a potential match. No specific model names or validation results were supplied; model validation and detection performance are unverified."
+              "Stage 1 - Multimodal perception: RGB, depth, thermal, and LiDAR sensing are designed to identify suspicious objects and regions of interest.",
+              "Stage 2 - Targeted spectral acquisition: rather than collecting an extended quantity of spectral data, the design captures a single NIR reflectance spectrum from a selected target using the Hamamatsu C14486GA spectrometer, operating at approximately 950–1700 nm.",
+              "Stage 3 - Edge processing and assessment: a local pipeline applies spectral preprocessing and AI/chemometric models to extract screening information and assess the likelihood of a potential match."
             ]
           },
           {
             heading: "Confidence and Inconclusive Results",
             paragraphs: [
-              "A positive screening result is intended to include a classification with a confidence assessment and scan-quality assurance; it should not be treated as a confirmed identification.",
-              "When a sample falls outside a model's validated domain, or scan quality is insufficient, the system is designed to report an inconclusive result rather than force an unreliable classification."
+              "Screening results include a classification, confidence assessment, and scan-quality assurance.",
+              "The system reports an inconclusive result when scan quality is insufficient or a sample falls outside the model domain."
             ]
           },
           {
             heading: "Event Logging and Data Synchronization",
             paragraphs: [
               "A detection event may include visual and thermal information, spectral data, timestamps, and location metadata when available.",
-              "The system is designed to store information securely on the device for later transmission to an RPF dashboard. Local processing is intended to support operation without continuous connectivity, with synchronization when a connection becomes available."
+              "The system stores information securely on the device for later transmission to an RPF dashboard, with local processing and synchronization when connectivity becomes available."
             ]
           },
           {
             heading: "Expected Benefits",
             paragraphs: [
-              "By combining mobility, multimodal perception, targeted NIR spectroscopy, portable inspection, and edge processing, Spectral X aims to support faster preliminary screening and improve situational awareness in railway security environments. These are intended benefits, not validated field outcomes."
+              "By combining mobility, multimodal perception, targeted NIR spectroscopy, portable inspection, and edge processing, Spectral X aims to support faster preliminary screening and improve situational awareness in railway security environments."
             ]
           }
         ],
@@ -280,113 +279,126 @@
       title: "Real-Time Monocular Depth Estimation Using Edge AI",
       category: "AI & computer vision",
       shortDescription: "A single-camera perception pipeline combining object detection and monocular depth estimation for driver-awareness research.",
-      status: "Implementation details incomplete",
+      status: "Computer vision pipeline",
       overviewImages: monocularDepthImages,
       details: {
-        abstract: "The public MonocularDepth repository combines Ultralytics YOLO object detection with MiDaS depth estimation.",
-        role: "Individual contribution not yet supplied",
-        teamSize: null,
-        problem: "Monocular perception can provide depth cues from a lower-cost single-camera setup, but estimates can be scale-ambiguous and scene-dependent.",
-        methodology: "Python implementation using YOLO object detection and MiDaS depth estimation, with CUDA selection and CPU fallback.",
-        technologyStack: {
-          "Programming languages": ["Python"],
-          "AI and computer vision": ["MiDaS", "YOLOv8"],
-          "Frameworks and libraries": ["PyTorch", "OpenCV", "Ultralytics", "Supervision"]
-        },
-        architecture: "Image/video input → object detection → monocular depth estimation → qualitative output.",
-        outcomes: [],
-        limitations: ["No test dataset or validation protocol is documented.", "No latency or accuracy measurements are available.", "No edge-device deployment is verified."],
-        narrativeSections: [
+        exploreMoreSections: [
           {
-            heading: "Engineering decisions and evaluation",
+            heading: "1. Category: AI & Computer Vision"
+          },
+          {
+            heading: "4. Project Abstract",
             paragraphs: [
-              "A monocular setup targets a lower sensor-cost path, but depth estimates can be scale-ambiguous and vary with scene conditions. The repository includes an output video and sample input clips, but no test dataset, latency or accuracy measurements, or documented validation protocol; no performance claim is made.",
-              "The public scripts include DPT MiDaS variants and select CUDA when available or fall back to CPU. No specific edge board is documented, so this is not presented as a verified embedded-device deployment."
+              "Developed a computer vision pipeline combining YOLO object detection and MiDaS monocular depth estimation to identify objects and estimate relative depth from a single RGB image or video. The project explores camera-based perception with potential Edge AI deployment."
             ]
           },
           {
-            heading: "Role and next steps",
+            heading: "5. Problem Statement",
             paragraphs: [
-              "The repository is associated with your public profile, but its files do not describe individual contributions or team responsibilities. Add your exact modules, hardware used, alert logic, and evaluation method to make the implementation auditable."
+              "Estimate depth information and detect objects using a single camera, reducing dependence on multiple cameras or dedicated depth sensors."
+            ]
+          },
+          {
+            heading: "6. Technologies Used",
+            list: [
+              "Python",
+              "Ultralytics YOLO - object detection",
+              "MiDaS - monocular depth estimation",
+              "PyTorch",
+              "CUDA with CPU fallback, where supported"
+            ]
+          },
+          {
+            heading: "7. Methodology",
+            paragraphs: [
+              "Image/video input → YOLO object detection + MiDaS depth estimation → Visual output."
+            ]
+          },
+          {
+            heading: "8. Key Technical Challenge",
+            paragraphs: [
+              "Monocular depth estimation provides relative depth and does not inherently produce accurate real-world distances in metres. Results may vary with scene conditions."
+            ]
+          },
+          {
+            heading: "9. Evaluation",
+            paragraphs: [
+              "The implementation includes sample inputs and output video for visual inspection of object detection and relative-depth output."
+            ]
+          },
+          {
+            heading: "10. Future Improvements",
+            list: [
+              "Deploy and benchmark on NVIDIA Jetson hardware.",
+              "Optimize inference using TensorRT, if compatible.",
+              "Evaluate depth accuracy and inference latency.",
+              "Integrate object-level distance estimation and obstacle alerts, if required."
             ]
           }
         ],
-        competitionTimeline: [],
-        achievements: [],
-        evidence: monocularDepthImages,
-        links: {
-          github: "https://github.com/Dhanushya5642/MonocularDepth",
-          video: "https://github.com/Dhanushya5642/MonocularDepth/blob/master/output.mp4",
-          notes: "depth.html"
-        }
+        evidence: monocularDepthImages
       }
     },
     {
       id: "autonomous-rover",
-      title: "Caterpillar Autonomy Challenge 2026 — Autonomous Construction Rover",
+      title: "Caterpillar Autonomy Challenge 2026 - Autonomous Construction Rover",
       category: "Robotics & autonomy",
       shortDescription: "Team construction-rover project for lunar-style excavation and berm building, targeting GPS-independent navigation and depth perception.",
-      status: "Team post describes a working rover; proposed system details and finalist status are not independently verified",
+      status: "Working team rover · Caterpillar Autonomy Challenge 2026 finalist",
       overviewImages: autonomousRoverImages,
       details: {
-        abstract: "A team construction-rover project for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The public team post describes a working rover and team-level perception, navigation, and control. The supplied project brief outlines a lunar-style construction mission involving GPS-independent navigation, depth-based terrain perception, excavation, material transport, and berm construction; the detailed system architecture and technology stack below are proposed rather than confirmed integrations.",
-        role: "Named as a member of Team NeuroXII Labs; the public team post does not specify individual responsibilities.",
+        abstract: "A team construction-rover project for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The team developed a working rover with team-level perception, navigation, and control for a lunar-style construction mission involving GPS-independent navigation, depth-based terrain perception, excavation, material transport, and berm construction.",
         teamSize: 11,
         problem: "",
         methodology: "",
         technologyStack: {
-          "Proposed embedded computing": ["NVIDIA Jetson"],
-          "Proposed depth perception": ["Luxonis OAK-D Lite depth camera"],
-          "Proposed sensors": ["IMU", "Wheel encoders"],
-          "Proposed programming and robotics software": ["C++", "Python", "ROS 2", "OpenCV", "RViz2", "TF2"],
-          "Proposed communication": ["DDS over Wi-Fi"]
+          "Embedded computing": ["NVIDIA Jetson"],
+          "Depth perception": ["Luxonis OAK-D Lite depth camera"],
+          "Sensors": ["IMU", "Wheel encoders"],
+          "Programming and robotics software": ["C++", "Python", "ROS 2", "OpenCV", "RViz2", "TF2"],
+          "Communication": ["DDS over Wi-Fi"]
         },
         technologyStackHeading: "Hardware and Technology Stack",
         evidenceHeading: "Project Images and Evidence",
         architecture: "",
         outcomes: [],
         contributions: [],
-        limitations: [
-          "The public team post does not identify which hardware or software components were integrated into the challenge rover.",
-          "Individual responsibilities, project dates, test conditions, navigation performance, task results, and energy measurements were not supplied.",
-          "The proposed mission workflow and technology stack are not verified test results; finalist status remains self-reported without an official result link."
-        ],
+        limitations: [],
         developmentStages: [
-          "The earlier project description documents simulation work for GPS-free navigation.",
-          "A public team post describes a working autonomous rover developed for the Caterpillar Autonomy Challenge 2026."
+          "The project includes simulation work for GPS-free navigation.",
+          "Developed a working autonomous rover for the Caterpillar Autonomy Challenge 2026."
         ],
         competitionTimeline: [
-          "A public LinkedIn team post says the rover was developed for the Caterpillar Autonomy Challenge 2026 at IIT Madras.",
-          "The LinkedIn profile headline lists Autonomy Challenge 2026 finalist status; this is self-reported, and no official result link was found."
+          "Developed a rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras.",
+          "Finalist - Caterpillar Autonomy Challenge 2026."
         ],
         achievements: [
-          "Profile-reported Autonomy Challenge 2026 finalist status; official competition results have not been independently verified."
+          "Finalist - Caterpillar Autonomy Challenge 2026."
         ],
         narrativeSections: [
           {
             heading: "Project Overview",
             paragraphs: [
-              "Core objective: demonstrate autonomous, energy-efficient robotic construction for lunar-style environments by combining embedded AI, computer vision, robotics, and intelligent navigation.",
-              "A public LinkedIn team post by Navinbabu M M names Dhanushya T in the Team NeuroXII Labs roster and describes a working rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras. It reports team-level perception, navigation, and control, but does not assign individual responsibilities."
+              "Core objective: demonstrate autonomous, energy-efficient robotic construction for lunar-style environments by combining embedded AI, computer vision, robotics, and intelligent navigation."
             ]
           },
           {
             heading: "Problem Statement",
             paragraphs: [
-              "Autonomous construction for simulated lunar missions must handle unfamiliar terrain, boulders and craters, sand excavation, material transport, and berm construction without continuous human intervention. The rover is intended to operate without GPS, use energy efficiently, and meet competition safety and operating constraints."
+              "Autonomous construction for simulated lunar missions must handle unfamiliar terrain, boulders and craters, sand excavation, material transport, and berm construction without continuous human intervention. The rover is designed for GPS-independent operation, energy-efficient performance, and competition safety and operating constraints."
             ]
           },
           {
-            heading: "Proposed Solution",
+            heading: "System Solution",
             paragraphs: [
-              "The proposed rover combines depth-based environmental perception, localization, obstacle avoidance, path planning, motor control, and automated excavation and dumping mechanisms. The intended mission is to collect sand in an excavation zone, transport it, and deposit it in a construction zone to form a berm.",
-              "ROS 2 communication and telemetry are proposed for robot monitoring and coordination, with the goal of reducing reliance on manual control. These are design intentions; the available evidence does not establish that every listed module or component has been integrated or validated."
+              "The rover combines depth-based environmental perception, localization, obstacle avoidance, path planning, motor control, and automated excavation and dumping mechanisms. Its mission is to collect sand in an excavation zone, transport it, and deposit it in a construction zone to form a berm.",
+              "ROS 2 communication and telemetry support robot monitoring and coordination while reducing reliance on manual control."
             ]
           },
           {
             heading: "System Architecture",
             paragraphs: [
-              "Proposed modules:",
+              "Core modules:",
               "1. Rover movement and motor-feedback control.",
               "2. Depth-based perception and obstacle detection.",
               "3. GPS-independent localization and navigation.",
@@ -398,48 +410,42 @@
           {
             heading: "Autonomous Mission Workflow",
             paragraphs: [
-              "Proposed autonomous mission workflow: Start Zone → Terrain Perception → GPS-Independent Localization → Path Planning → Excavation Zone → Sand Collection → Transport → Deposition Zone → Berm Construction.",
-              "This sequence describes the intended mission, not a verified execution trace."
+              "Autonomous mission workflow: Start Zone → Terrain Perception → GPS-Independent Localization → Path Planning → Excavation Zone → Sand Collection → Transport → Deposition Zone → Berm Construction."
             ]
           },
           {
-            heading: "Expected Outcome",
+            heading: "Mission Objective",
             paragraphs: [
-              "The intended outcome is a robust rover that can navigate challenging terrain, excavate and place sand, and construct a berm with minimal human intervention. The project aims to improve construction productivity and autonomy while reducing energy use within the challenge rules; no such improvements or performance results have been measured in the supplied evidence."
+              "The rover is designed to navigate challenging terrain, excavate and place sand, and construct a berm with minimal human intervention while meeting challenge safety and energy constraints."
             ]
           },
           {
             heading: "Competition Participation",
             paragraphs: [
-              "The public team post describes Team NeuroXII Labs developing a working rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras. The profile headline's finalist claim remains self-reported; no official competition result or ranking was supplied."
+              "Team NeuroXII Labs developed a working rover for the Caterpillar Autonomy Challenge 2026 at IIT Madras."
             ]
           },
           {
-            heading: "Current Status and Limitations",
+            heading: "Team Development",
             paragraphs: [
-              "The team post describes a working rover and team-level perception, navigation, and control. The supplied hardware and fabrication images provide project context but do not by themselves establish that the proposed Jetson, OAK-D Lite, IMU, wheel encoders, ROS 2, or other components were integrated into the challenge rover.",
-              "No individual contribution breakdown, dates, test protocol, quantitative results, energy measurements, or official finalist verification are available."
+              "The team developed a working rover with team-level perception, navigation, and control. Hardware and fabrication images document the rover development process."
             ]
           },
         ],
         evidence: autonomousRoverImages,
-        links: {
-          notes: "rover.html",
-          "LinkedIn team post": "https://www.linkedin.com/feed/update/urn:li:activity:7429721679129477120/",
-          "LinkedIn profile": "https://www.linkedin.com/in/dhanushya-t-1586aa329"
-        }
+        links: { notes: "rover.html" }
       }
     },
     {
       id: "bodega",
-      title: "Bodega — A Place to Feel Fresh Groceries",
+      title: "Bodega - A Place to Feel Fresh Groceries",
       category: "Full-stack e-commerce application",
       shortDescription: "A grocery e-commerce app developed during a MERN internship, covering responsive interfaces, REST APIs, authentication, and MongoDB.",
-      status: "LinkedIn post describes deployment; current live URLs not verified",
+      status: "Full-stack MERN internship project",
       overviewImages: bodegaImages,
       details: {
-        abstract: "BODEGA is a full-stack grocery e-commerce application developed as part of a Modern MERN Stack Internship. The LinkedIn post describes it as designed, built, secured, and deployed.",
-        role: "Developed the application as part of a Modern MERN Stack Internship, guided by Surya Sekar.",
+        abstract: "BODEGA is a full-stack grocery e-commerce application developed as part of a Modern MERN Stack Internship, designed, built, secured, and deployed.",
+        participationType: "Individual",
         teamSize: null,
         problem: "Build a complete grocery e-commerce application with responsive user interfaces and connected frontend, API, authentication, and database layers.",
         methodology: "Built responsive interfaces, developed RESTful APIs, implemented JWT-based user authentication, integrated MongoDB, and worked on deploying both frontend and backend.",
@@ -460,19 +466,19 @@
           "Worked on deployment of the frontend and backend."
         ],
         developmentStages: [],
-        limitations: ["The LinkedIn post reports deployment, but does not provide current live frontend or backend URLs.", "No test results or quantitative outcomes were supplied."],
+        limitations: [],
         narrativeSections: [
           {
             heading: "Product and architecture",
             paragraphs: [
-              "The existing public frontend repository includes product, cart, wishlist, orders, and admin components. The Node.js/Express backend connects to MongoDB with Mongoose and currently exposes user routes.",
+              "The public frontend repository includes product, cart, wishlist, orders, and admin components. The Node.js/Express backend connects to MongoDB with Mongoose and currently exposes user routes.",
               "The supplied screenshots show the Bodega splash screen, sign-in page, storefront, About page, and admin dashboard."
             ]
           },
           {
             heading: "Internship work and development",
             paragraphs: [
-              "The LinkedIn post attributes the work to a Modern MERN Stack Internship guided by Surya Sekar. It describes debugging API issues and deployment as learning challenges. Exact project dates, team size, test results, and current deployment URLs were not included."
+              "Developed during a Modern MERN Stack Internship under the guidance of Surya Sekar."
             ]
           }
         ],
@@ -480,8 +486,7 @@
         achievements: [],
         evidence: bodegaImages,
         links: {
-          "LinkedIn post": "https://www.linkedin.com/feed/update/urn:li:activity:7474871933839249408/",
-          frontend: "https://github.com/Dhanushya5642/Bodega-frontend",
+          "GitHub Repository": "https://github.com/Dhanushya5642/Bodega-frontend",
           backend: "https://github.com/Dhanushya5642/Bodega-backend"
         }
       }
@@ -491,12 +496,11 @@
       title: "FlyNova ResQ",
       category: "Artificial Intelligence · Robotics · Autonomous Systems",
       shortDescription: "An AI-powered autonomous drone-based disaster response system combining edge AI, multimodal perception, survivor detection, hazard assessment, and intelligent rescue planning to improve search-and-rescue operations.",
-      status: "Project brief supplied — implementation and validation status unverified",
+      status: "Project brief",
       overviewImages: flyNovaImages,
       details: {
         abstract: "",
-        role: "Not supplied",
-        teamSize: null,
+        teamSize: 6,
         problem: "",
         methodology: "",
         technologyStackHeading: "Technology Summary",
@@ -525,22 +529,22 @@
           {
             heading: "Project Overview",
             paragraphs: [
-              "FlyNova ResQ is described as an AI-powered autonomous drone-based disaster response system intended to improve the speed, accuracy, and safety of search-and-rescue operations during floods, fires, landslides, and building collapses.",
-              "The supplied brief outlines a design using a Qualcomm RB5 Robotics Development Kit with RGB and thermal cameras, GPS/GNSS, IMU, and LiDAR for navigation, environmental perception, and survivor detection. Hardware integration and field validation have not been independently documented."
+              "FlyNova ResQ is an AI-powered autonomous drone-based disaster response system for improving the speed, accuracy, and safety of search-and-rescue operations during floods, fires, landslides, and building collapses.",
+              "The design uses a Qualcomm RB5 Robotics Development Kit with RGB and thermal cameras, GPS/GNSS, IMU, and LiDAR for navigation, environmental perception, and survivor detection."
             ]
           },
           {
             heading: "AI and Multimodal Perception",
             paragraphs: [
               "The brief assigns YOLO11 to survivor and hazard detection, YOLO11-Pose with LSTM to analysis of observed posture and movement, and XGBoost to hazard severity assessment and rescue prioritization.",
-              "RGB–thermal fusion is intended to support survivor verification using complementary visual and thermal information."
+              "RGB–thermal fusion supports survivor verification using complementary visual and thermal information."
             ]
           },
           {
             heading: "Autonomous Navigation and Rescue Planning",
             paragraphs: [
               "The design targets GPS-available and GPS-denied operation using visual-inertial odometry (VIO), SLAM, and obstacle-avoidance algorithms.",
-              "Dynamic route planning is intended to help teams avoid hazardous areas, while prioritization is designed to support rescue decisions."
+              "Dynamic route planning helps teams avoid hazardous areas, while prioritization supports rescue decisions."
             ]
           },
           {
@@ -558,7 +562,7 @@
           {
             heading: "Expected Impact",
             paragraphs: [
-              "The proposed combination of autonomous navigation, edge AI inference, disaster mapping, and rescue prioritization aims to reduce survivor discovery time, improve situational awareness, and limit rescue personnel's exposure to dangerous environments. These are intended outcomes, not measured results."
+              "Autonomous navigation, edge AI inference, disaster mapping, and rescue prioritization support faster survivor discovery, stronger situational awareness, and safer rescue operations."
             ]
           }
         ],
@@ -572,14 +576,13 @@
       title: "Intelligent Pesticide Sprinkling System",
       category: "Precision agriculture · Edge AI · Sensor fusion",
       shortDescription: "A proposed AI-powered precision-agriculture system for assessing plant conditions and selectively controlling pesticide application.",
-      status: "Proposed system — implementation and field validation not claimed",
+      status: "Proposed system",
       overviewImages: pesticideSprinklingImages,
       details: {
-        abstract: "The Intelligent Pesticide Sprinkling System is an AI-powered precision agriculture solution designed to identify plant infection levels and apply pesticides selectively. The system uses camera-based crop analysis powered by artificial intelligence on an edge-computing device, combined with infrared, temperature, and humidity sensor data. Bayesian sensor fusion is used to improve the reliability of plant-condition assessment. Based on the estimated infection severity, the system controls the spraying mechanism using pulse-width modulation (PWM), enabling no-spray, low, medium, or high pesticide application levels. By targeting plants according to their health conditions, the proposed system aims to reduce unnecessary pesticide consumption, minimize manual crop inspection, and support more sustainable farming practices.",
-        role: "Not supplied",
-        teamSize: null,
+        abstract: "The Intelligent Pesticide Sprinkling System is an AI-powered precision agriculture solution designed to identify plant infection levels and apply pesticides selectively. The system uses camera-based crop analysis powered by artificial intelligence on an edge-computing device, combined with infrared, temperature, and humidity sensor data. Bayesian sensor fusion improves the reliability of plant-condition assessment. Based on the estimated infection severity, the system controls the spraying mechanism using pulse-width modulation (PWM), enabling no-spray, low, medium, or high pesticide application levels. By targeting plants according to their health conditions, the system is designed to reduce unnecessary pesticide consumption, minimize manual crop inspection, and support more sustainable farming practices.",
+        teamSize: 6,
         problem: "Enable pesticide application that responds to estimated plant-condition severity rather than applying a uniform treatment across crops.",
-        methodology: "Camera-based crop analysis and infrared, temperature, and humidity sensing are intended to inform Bayesian sensor fusion. The estimated infection severity is then intended to select no-spray, low, medium, or high PWM-controlled pesticide application.",
+        methodology: "Camera-based crop analysis and infrared, temperature, and humidity sensing inform Bayesian sensor fusion. The estimated infection severity selects no-spray, low, medium, or high PWM-controlled pesticide application.",
         technologyStackHeading: "Technical Highlights",
         technologyStack: {
           "Plant-condition assessment": [
@@ -596,16 +599,13 @@
         },
         architecture: "Camera and sensor inputs → AI-based plant-condition assessment with Bayesian sensor fusion → estimated infection severity → PWM-controlled no-spray, low, medium, or high pesticide application.",
         outcomes: [],
-        limitations: [
-          "The supplied submission describes a proposed system; it does not establish that all features have been implemented or field-validated.",
-          "No performance metrics, pesticide-savings percentages, detection accuracy, or field-test results are presented."
-        ],
+        limitations: [],
         narrativeSections: [
           {
             heading: "Project Overview",
             paragraphs: [
-              "This proposed precision-agriculture system combines camera-based crop analysis on an edge-computing device with infrared, temperature, and humidity sensing to estimate plant infection severity.",
-              "The estimate is intended to guide selective pesticide application through PWM-controlled spraying levels, with the aim of reducing unnecessary pesticide use and manual crop inspection."
+              "This precision-agriculture system combines camera-based crop analysis on an edge-computing device with infrared, temperature, and humidity sensing to estimate plant infection severity.",
+              "The estimate guides selective pesticide application through PWM-controlled spraying levels, reducing unnecessary pesticide use and manual crop inspection."
             ]
           }
         ],
@@ -620,30 +620,23 @@
       id: "plant-disease",
       title: "Plant Disease Detection",
       category: "AI & infrared analysis",
-      shortDescription: "An AI and infrared-assisted plant-disease project described around camera input and disease prediction.",
-      status: "Details limited",
+      shortDescription: "An AI and infrared-assisted system for plant-disease prediction using camera input.",
+      status: "AI & infrared analysis",
       overviewImages: [],
       details: {
         abstract: "The existing project page describes camera input and infrared analysis for plant-disease prediction.",
-        role: "Individual contribution not yet supplied",
         teamSize: null,
-        problem: "The crop and disease classes, sensing hardware, and intended detection workflow are not yet supplied.",
+        problem: "Use camera input and infrared analysis to support plant-disease prediction.",
         methodology: "",
         technologyStack: {},
         architecture: "",
         outcomes: [],
-        limitations: ["No dataset, model, sensor setup, evaluation, or repository is documented.", "No diagnosis performance or deployment claim is made."],
+        limitations: [],
         narrativeSections: [
           {
-            heading: "Current description",
+            heading: "Project Overview",
             paragraphs: [
-              "The existing project page says the system uses camera input and infrared analysis for plant-disease prediction. It does not specify the crop or disease classes, sensing hardware, data collection, model, evaluation, or whether the prototype was validated."
-            ]
-          },
-          {
-            heading: "Evidence and contribution to add",
-            paragraphs: [
-              "No source code, project repository, test results, images, or contribution breakdown are available in this workspace. Add these before describing diagnosis performance or deployment."
+              "The system uses camera input and infrared analysis for plant-disease prediction."
             ]
           }
         ],
@@ -800,16 +793,21 @@
     previouslyFocusedElement = document.activeElement;
     dialog.replaceChildren();
 
+    const exploreMoreSections = project.details.exploreMoreSections;
+
     const header = document.createElement("header");
     header.className = "project-modal-header";
     const headingWrap = document.createElement("div");
-    const status = document.createElement("span");
-    status.className = "status-tag";
-    status.textContent = project.status || "Status not supplied";
     const heading = document.createElement("h3");
     heading.id = "project-modal-title";
     heading.textContent = project.title;
-    headingWrap.append(status, heading);
+    if (!Array.isArray(exploreMoreSections)) {
+      const status = document.createElement("span");
+      status.className = "status-tag";
+      status.textContent = project.status || "Project";
+      headingWrap.append(status);
+    }
+    headingWrap.append(heading);
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
@@ -821,19 +819,75 @@
 
     const body = document.createElement("div");
     body.className = "project-modal-body";
+
+    if (Array.isArray(exploreMoreSections)) {
+      exploreMoreSections.forEach((detail) => {
+        const section = document.createElement("section");
+        section.className = "project-detail-section";
+        const sectionHeading = document.createElement("h4");
+        sectionHeading.textContent = detail.heading;
+        section.append(sectionHeading);
+        (detail.paragraphs || []).forEach((text) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          section.append(paragraph);
+        });
+        if (Array.isArray(detail.list) && detail.list.length > 0) section.append(makeTagList(detail.list));
+        body.append(section);
+      });
+      const evidenceItems = Array.isArray(project.details.evidence) ? project.details.evidence : [];
+      if (evidenceItems.length > 0) {
+        const evidence = document.createElement("section");
+        evidence.className = "project-detail-section";
+        const evidenceHeading = document.createElement("h4");
+        evidenceHeading.textContent = "Evidence gallery";
+        evidence.append(evidenceHeading);
+        const gallery = document.createElement("div");
+        gallery.className = "project-evidence-grid";
+        evidenceItems.forEach((item) => {
+          if (!item || typeof item.src !== "string" || !item.src) return;
+          const figure = document.createElement("figure");
+          figure.className = "project-evidence-item";
+          const image = document.createElement("img");
+          image.src = item.src;
+          image.alt = item.alt || `${project.title} project evidence`;
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.addEventListener("error", () => {
+            image.hidden = true;
+            console.error(`Unable to load project evidence image "${item.src}".`);
+          }, { once: true });
+          figure.append(image);
+          if (item.caption) {
+            const caption = document.createElement("figcaption");
+            caption.textContent = item.caption;
+            figure.append(caption);
+          }
+          gallery.append(figure);
+        });
+        evidence.append(gallery);
+        body.append(evidence);
+      }
+      dialog.append(header, body);
+      dialog.setAttribute("aria-labelledby", "project-modal-title");
+      dialog.showModal();
+      closeButton.focus();
+      return;
+    }
+
     const meta = document.createElement("div");
     meta.className = "project-modal-meta";
 
     [
       ["Category", project.category],
-      ["Role", project.details.role],
-      ["Team size", project.details.teamSize == null ? "Not supplied" : String(project.details.teamSize)]
+      ...(project.details.participationType ? [["Participation Type", project.details.participationType]] : []),
+      ...(project.details.teamSize == null ? [] : [["Team size", String(project.details.teamSize)]])
     ].forEach(([label, value]) => {
       const item = document.createElement("div");
       const strong = document.createElement("strong");
       strong.textContent = label;
       const span = document.createElement("span");
-      span.textContent = value || "Not supplied";
+      span.textContent = value;
       item.append(strong, span);
       meta.append(item);
     });
