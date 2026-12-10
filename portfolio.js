@@ -661,8 +661,7 @@
     { projectId: "flynova-resq" },
     { projectId: "spectral-x" },
     { projectId: "bodega" },
-    { projectId: "intelligent-pesticide-sprinkling" },
-    { projectId: "plant-disease" }
+    { projectId: "intelligent-pesticide-sprinkling" }
   ];
   const projectsById = new Map(projects.map((project) => [project.id, project]));
   const orderedProjects = projectSlots.flatMap((slot, index) => {
