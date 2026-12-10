@@ -1010,6 +1010,44 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let decorationEntranceInitialized = false;
 
+  const initializeProjectWireframes = () => {
+    if (reducedMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    document.querySelectorAll(".case-study").forEach((card) => {
+      let bounds = null;
+      const reset = () => {
+        card.classList.remove("is-wireframe-active");
+        card.style.removeProperty("--card-pointer-x");
+        card.style.removeProperty("--card-pointer-y");
+        card.style.removeProperty("--card-rotate-x");
+        card.style.removeProperty("--card-rotate-y");
+        bounds = null;
+      };
+
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        bounds = card.getBoundingClientRect();
+        card.classList.add("is-wireframe-active");
+      });
+
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!bounds) bounds = card.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        card.style.setProperty("--card-pointer-x", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--card-pointer-y", `${(y * 100).toFixed(1)}%`);
+        card.style.setProperty("--card-rotate-x", `${((0.5 - y) * 1.4).toFixed(2)}deg`);
+        card.style.setProperty("--card-rotate-y", `${((x - 0.5) * 1.4).toFixed(2)}deg`);
+      }, { passive: true });
+
+      card.addEventListener("pointerleave", reset, { passive: true });
+      card.addEventListener("pointercancel", reset, { passive: true });
+    });
+  };
+
+  initializeProjectWireframes();
+
   const initializeDecorationEntrance = () => {
     if (decorationEntranceInitialized) return;
     decorationEntranceInitialized = true;
@@ -1082,13 +1120,48 @@
     const ripples = [];
     const pointer = {
       x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, vy: 0,
-      speed: 0, active: false, lastMove: 0
+      speed: 0, influence: 0, active: false, lastMove: 0
+    };
+    const physics = {
+      interactionRadius: 225,
+      innerRadius: 58,
+      restoringForce: 0.006,
+      damping: 0.86,
+      attraction: 0.24,
+      velocityForce: 0.018,
+      swirlForce: 0.008
+    };
+    const debugEnabled = new URLSearchParams(window.location.search).has("neural-debug");
+    const debug = {
+      events: 0, frames: 0, links: 0, maxDisplacement: 0,
+      lastPaint: 0, panel: null
     };
     let width = 0;
     let height = 0;
     let frameId = null;
     let resizeFrameId = null;
     let lastTime = 0;
+
+    if (debugEnabled) {
+      const panel = document.createElement("output");
+      panel.className = "neural-network-debug";
+      panel.setAttribute("aria-live", "polite");
+      panel.setAttribute("aria-label", "Neural network runtime diagnostic");
+      document.body.append(panel);
+      debug.panel = panel;
+    }
+
+    const paintDebug = (time) => {
+      if (!debug.panel || time - debug.lastPaint < 120) return;
+      debug.lastPaint = time;
+      debug.panel.textContent = [
+        "Neural diagnostic (remove ?neural-debug=1 to hide)",
+        `pointer events: ${debug.events} | frames: ${debug.frames}`,
+        `cursor speed: ${pointer.speed.toFixed(1)} | influence: ${pointer.influence.toFixed(2)}`,
+        `node displacement: ${debug.maxDisplacement.toFixed(1)}px | live links: ${debug.links}`,
+        `reduced motion: ${prefersReducedMotion.matches ? "on (static fallback)" : "off"}`
+      ].join("\n");
+    };
 
     const createParticles = () => {
       const density = finePointer.matches && !lowPowerDevice ? 18000 : 32000;
@@ -1124,7 +1197,8 @@
     const draw = () => {
       context.clearRect(0, 0, width, height);
       const linkDistance = finePointer.matches ? 156 : 122;
-      const pointerDistance = 190;
+      const pointerDistance = physics.interactionRadius;
+      let liveLinks = 0;
 
       ripples.forEach((ripple) => {
         const opacity = Math.max(0, ripple.life / ripple.maxLife) * 0.3;
@@ -1135,7 +1209,7 @@
         context.stroke();
       });
 
-      if (pointer.active) {
+      if (pointer.influence > 0.01) {
         const gradient = context.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, pointerDistance);
         gradient.addColorStop(0, "rgba(196, 221, 245, 0.13)");
         gradient.addColorStop(0.45, "rgba(113, 155, 204, 0.045)");
@@ -1154,12 +1228,12 @@
           const yDistance = first.y - second.y;
           const distance = Math.hypot(xDistance, yDistance);
           if (distance >= linkDistance) continue;
+          liveLinks += 1;
 
-          const firstPointerDistance = pointer.active ? Math.hypot(first.x - pointer.x, first.y - pointer.y) : pointerDistance;
-          const secondPointerDistance = pointer.active ? Math.hypot(second.x - pointer.x, second.y - pointer.y) : pointerDistance;
-          const proximity = pointer.active
-            ? Math.max(0, 1 - Math.min(firstPointerDistance, secondPointerDistance) / pointerDistance)
-            : 0;
+          const firstPointerDistance = Math.hypot(first.x - pointer.x, first.y - pointer.y);
+          const secondPointerDistance = Math.hypot(second.x - pointer.x, second.y - pointer.y);
+          const proximity = Math.max(0, 1 - Math.min(firstPointerDistance, secondPointerDistance) / pointerDistance)
+            * pointer.influence;
           const opacity = (1 - distance / linkDistance) * (0.18 + proximity * 0.52);
           context.beginPath();
           context.moveTo(first.x, first.y);
@@ -1173,10 +1247,8 @@
       }
 
       particles.forEach((particle) => {
-        const distanceToPointer = pointer.active
-          ? Math.hypot(particle.x - pointer.x, particle.y - pointer.y)
-          : Infinity;
-        const proximity = Math.max(0, 1 - distanceToPointer / pointerDistance);
+        const distanceToPointer = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+        const proximity = Math.max(0, 1 - distanceToPointer / pointerDistance) * pointer.influence;
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius + proximity * 1.1, 0, Math.PI * 2);
         context.fillStyle = proximity > 0.08
@@ -1197,14 +1269,16 @@
         context.fillStyle = `rgba(196, 221, 245, ${opacity})`;
         context.fill();
       });
+      debug.links = liveLinks;
     };
 
     const update = (elapsed, time) => {
       const movement = Math.min(elapsed, 32) / 16.67;
-      const interactionRadius = 190;
+      const interactionRadius = physics.interactionRadius;
       pointer.x += (pointer.targetX - pointer.x) * 0.26;
       pointer.y += (pointer.targetY - pointer.y) * 0.26;
       pointer.speed *= 0.9;
+      pointer.influence += ((pointer.active ? 1 : 0) - pointer.influence) * 0.14;
 
       for (let index = ripples.length - 1; index >= 0; index -= 1) {
         const ripple = ripples[index];
@@ -1217,45 +1291,62 @@
         if (trail[index].life <= 0) trail.splice(index, 1);
       }
 
+      let maxDisplacement = 0;
       particles.forEach((particle) => {
         const driftX = Math.sin(time * 0.00042 * particle.drift + particle.phase) * 15 * particle.depth;
         const driftY = Math.cos(time * 0.00036 * particle.drift + particle.phase) * 12 * particle.depth;
-        particle.vx += ((particle.homeX + driftX) - particle.x) * 0.0018 * movement;
-        particle.vy += ((particle.homeY + driftY) - particle.y) * 0.0018 * movement;
+        particle.vx += ((particle.homeX + driftX) - particle.x) * physics.restoringForce * movement;
+        particle.vy += ((particle.homeY + driftY) - particle.y) * physics.restoringForce * movement;
 
-        if (pointer.active) {
+        if (pointer.influence > 0.01) {
           const xDistance = pointer.x - particle.x;
           const yDistance = pointer.y - particle.y;
           const distance = Math.hypot(xDistance, yDistance);
           if (distance > 0 && distance < interactionRadius) {
-            const proximity = 1 - distance / interactionRadius;
+            const proximity = Math.pow(1 - distance / interactionRadius, 1.55) * pointer.influence;
             const directionX = xDistance / distance;
             const directionY = yDistance / distance;
-            const energy = Math.min(pointer.speed / 18, 2.2);
-            const attraction = proximity * proximity * (0.075 + energy * 0.055);
-            const repulsion = distance < 50 ? (1 - distance / 50) * 0.13 : 0;
+            const energy = Math.min(pointer.speed / 16, 2.5);
+            const attraction = proximity * (physics.attraction + energy * 0.13);
+            const repulsion = distance < physics.innerRadius
+              ? Math.pow(1 - distance / physics.innerRadius, 1.4) * 0.7
+              : 0;
             particle.vx += directionX * (attraction - repulsion) * movement;
             particle.vy += directionY * (attraction - repulsion) * movement;
-            particle.vx += pointer.vx * proximity * (0.009 + energy * 0.008) * movement;
-            particle.vy += pointer.vy * proximity * (0.009 + energy * 0.008) * movement;
-            particle.vx += -directionY * pointer.speed * proximity * 0.00075 * movement;
-            particle.vy += directionX * pointer.speed * proximity * 0.00075 * movement;
+            particle.vx += pointer.vx * proximity * (physics.velocityForce + energy * 0.009) * movement;
+            particle.vy += pointer.vy * proximity * (physics.velocityForce + energy * 0.009) * movement;
+            particle.vx += -directionY * pointer.speed * proximity * physics.swirlForce * movement;
+            particle.vy += directionX * pointer.speed * proximity * physics.swirlForce * movement;
           }
         }
 
+        trail.forEach((point) => {
+          const xDistance = point.x - particle.x;
+          const yDistance = point.y - particle.y;
+          const distance = Math.hypot(xDistance, yDistance);
+          if (distance === 0 || distance >= 92) return;
+          const proximity = Math.pow(1 - distance / 92, 2) * (point.life / point.maxLife);
+          particle.vx += point.vx * proximity * 0.018 * movement;
+          particle.vy += point.vy * proximity * 0.018 * movement;
+        });
+
         particle.x += particle.vx * movement;
         particle.y += particle.vy * movement;
-        particle.vx *= 0.91;
-        particle.vy *= 0.91;
+        particle.vx *= physics.damping;
+        particle.vy *= physics.damping;
         particle.x = Math.max(-28, Math.min(width + 28, particle.x));
         particle.y = Math.max(-28, Math.min(height + 28, particle.y));
+        maxDisplacement = Math.max(maxDisplacement, Math.hypot(particle.x - particle.homeX, particle.y - particle.homeY));
       });
+      debug.maxDisplacement = maxDisplacement;
     };
 
     const animate = (time) => {
       if (document.hidden) return;
       update(lastTime ? time - lastTime : 16.67, time);
       draw();
+      debug.frames += 1;
+      paintDebug(time);
       lastTime = time;
       if (!prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
     };
@@ -1264,13 +1355,14 @@
       if (frameId !== null) window.cancelAnimationFrame(frameId);
       lastTime = 0;
       draw();
+      paintDebug(performance.now());
       if (!document.hidden && !prefersReducedMotion.matches) frameId = window.requestAnimationFrame(animate);
     };
 
     const movePointer = (clientX, clientY) => {
       const bounds = hero.getBoundingClientRect();
-      const nextX = clientX - bounds.left;
-      const nextY = clientY - bounds.top;
+      const nextX = (clientX - bounds.left) * (width / bounds.width);
+      const nextY = (clientY - bounds.top) * (height / bounds.height);
       const now = performance.now();
       const interval = Math.max(8, now - pointer.lastMove || 16);
       pointer.vx = ((nextX - pointer.targetX) / interval) * 16.67;
@@ -1280,17 +1372,23 @@
       pointer.targetY = nextY;
       if (!pointer.active) { pointer.x = nextX; pointer.y = nextY; }
       pointer.active = true;
+      debug.events += 1;
       pointer.lastMove = now;
-      trail.push({ x: nextX, y: nextY, life: 360, maxLife: 360 });
+      trail.push({ x: nextX, y: nextY, vx: pointer.vx, vy: pointer.vy, life: 360, maxLife: 360 });
       if (trail.length > 10) trail.shift();
       if (pointer.speed > 14 && now - (ripples.lastTime || 0) > 150) {
         ripples.push({ x: nextX, y: nextY, radius: 8, life: 520, maxLife: 520 });
         ripples.lastTime = now;
       }
+      if (prefersReducedMotion.matches) {
+        update(16.67, now);
+        draw();
+        paintDebug(now);
+      }
     };
 
     hero.addEventListener("pointermove", (event) => {
-      if (finePointer.matches) movePointer(event.clientX, event.clientY);
+      if (event.pointerType !== "touch") movePointer(event.clientX, event.clientY);
     }, { passive: true });
     hero.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
     hero.addEventListener("touchstart", (event) => {
